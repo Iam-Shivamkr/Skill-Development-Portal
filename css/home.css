@@ -321,11 +321,13 @@
   background: #fffaf4;
 }
 .module-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
 }
 .module-card {
+  width: calc((100% - 36px) / 3);
   background: white;
   border: 1px solid var(--line);
   border-radius: 19px;
@@ -381,11 +383,13 @@
   background: #f8fafc;
 }
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
 }
 .team-card {
+  width: calc((100% - 32px) / 3);
   background: white;
   border: 1px solid var(--line);
   padding: 23px;

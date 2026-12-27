@@ -18,7 +18,14 @@
     grid-template-columns: 1fr;
   }
   .module-cards {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+  }
+  .module-cards .resource-card {
+    width: calc((100% - 15px) / 2);
+  }
+  .module-card,
+  .team-card {
+    width: calc((100% - 18px) / 2);
   }
 }
 @media (max-width: 760px) {
@@ -84,10 +91,12 @@
     gap: 10px;
   }
   .module-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
   }
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
   }
   .cta-box {
     padding: 30px;
@@ -182,13 +191,19 @@
     padding: 20px 15px;
   }
   .settings-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+  }
+  .settings-grid .card {
+    width: 100%;
   }
   .page-heading h1 {
     font-size: 25px;
   }
   .module-cards {
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+  }
+  .module-cards .resource-card {
+    width: calc((100% - 15px) / 2);
   }
 }
 @media (max-width: 480px) {
@@ -219,6 +234,13 @@
   .module-grid,
   .team-grid {
     grid-template-columns: 1fr;
+  }
+  .module-card,
+  .team-card {
+    width: 100%;
+  }
+  .module-cards .resource-card {
+    width: 100%;
   }
   .about-card:nth-child(even) {
     transform: none;
