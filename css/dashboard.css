@@ -280,6 +280,130 @@
   color: #94a3b8;
   padding: 25px 0 4px;
 }
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.settings-grid .card {
+  margin-bottom: 0;
+}
+.card h2 {
+  font-size: 18px;
+  margin: 12px 0;
+}
+.card h3 {
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+.card p {
+  font-size: 12px;
+}
+.stat-note {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 11px;
+}
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.settings-item h3 {
+  margin: 0 0 3px;
+}
+.settings-item label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+.settings-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--orange);
+}
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
+.btn-secondary {
+  background: #e8edf4;
+  color: var(--text);
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 20px;
+}
+.modal-content {
+  width: min(430px, 100%);
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.modal-content h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+body.dark-mode {
+  --bg: #111827;
+  --white: #1f2937;
+  --ink: #f8fafc;
+  --text: #e5e7eb;
+  --muted: #aab5c6;
+  --line: #334155;
+  background: #111827;
+  color: #e5e7eb;
+}
+body.dark-mode .card,
+body.dark-mode .stat-card,
+body.dark-mode .panel-card,
+body.dark-mode .modal-content,
+body.dark-mode .resume-preview {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+body.dark-mode .settings-item,
+body.dark-mode .settings-item {
+  border-color: #334155;
+}
+body.dark-mode .stat-note {
+  background: #172033;
+}
+body.dark-mode .portal-main {
+  background: #111827;
+}
 .module-content {
   display: grid;
   gap: 18px;

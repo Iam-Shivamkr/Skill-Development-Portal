@@ -181,6 +181,9 @@
   .portal-main {
     padding: 20px 15px;
   }
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
   .page-heading h1 {
     font-size: 25px;
   }

@@ -122,6 +122,31 @@ function setupPortalSidebar() {
   const sidebar = document.querySelector(".sidebar");
   if (!header || !sidebar) return;
 
+  const inPagesFolder = window.location.pathname
+    .replace(/\\/g, "/")
+    .includes("/pages/");
+  let sidebarBottom = sidebar.querySelector(".sidebar-bottom");
+  if (!sidebarBottom) {
+    sidebarBottom = document.createElement("div");
+    sidebarBottom.className = "sidebar-bottom";
+    sidebar.append(sidebarBottom);
+  }
+
+  let settingsLink = [...sidebar.querySelectorAll("a")].find((link) =>
+    /setting/i.test(link.textContent),
+  );
+  if (!settingsLink) {
+    settingsLink = document.createElement("a");
+    settingsLink.className = "side-link";
+    settingsLink.innerHTML =
+      '<span class="side-emoji">⚙️</span> Settings';
+    sidebarBottom.prepend(settingsLink);
+  }
+  settingsLink.href = inPagesFolder ? "setting.html" : "pages/setting.html";
+  if (/setting/i.test(window.location.pathname)) {
+    settingsLink.classList.add("active");
+  }
+
   const left = header.querySelector(".portal-header-left");
   let toggle = header.querySelector(".sidebar-toggle");
   if (!toggle && left) {
