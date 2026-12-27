@@ -1,0 +1,324 @@
+/* ==================================
+   INTERVIEW PREPARATION MODULE
+   Member-5 (Career Preparation)
+===================================== */
+
+.ip-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.ip-back-link:hover {
+  color: var(--orange-dark);
+}
+
+.ip-progress-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ip-progress-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ip-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ip-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e5eaf1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ip-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--orange);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.ip-progress-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.ip-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ip-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  width: min(420px, 100%);
+}
+
+.ip-search input {
+  width: 100%;
+  padding: 11px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ip-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ip-filter-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ip-filter-btn:hover,
+.ip-filter-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.ip-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ip-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.ip-item:hover {
+  border-color: #fdba74;
+}
+
+.ip-item.practiced {
+  border-color: #86efac;
+}
+
+.ip-question {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 16px 18px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.ip-question-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ip-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ip-badge-done {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ip-question-text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ip-chevron {
+  font-size: 18px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ip-item.open .ip-chevron {
+  transform: rotate(180deg);
+  color: var(--orange);
+}
+
+.ip-answer {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 16px 18px 18px;
+  background: #fafbfc;
+}
+
+.ip-item.open .ip-answer {
+  display: block;
+}
+
+.ip-answer h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--orange);
+  margin: 0 0 6px;
+}
+
+.ip-answer p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.ip-tips {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ip-answer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ip-practice-btn {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ip-practice-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.ip-practice-btn.done {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.ip-empty {
+  display: none;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.ip-reset-btn {
+  font-size: 12px;
+  padding: 9px 14px;
+}
+
+/* Dark mode support */
+
+body.dark-mode .ip-search,
+body.dark-mode .ip-filter-btn,
+body.dark-mode .ip-item,
+body.dark-mode .ip-practice-btn {
+  background: #1f2937;
+  border-color: #334155;
+  color: #e5e7eb;
+}
+
+body.dark-mode .ip-filter-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+body.dark-mode .ip-progress-track {
+  background: #334155;
+}
+
+body.dark-mode .ip-answer {
+  background: #172033;
+  border-top-color: #334155;
+}
+
+body.dark-mode .ip-practice-btn.done {
+  background: #14532d;
+  border-color: #16a34a;
+  color: #bbf7d0;
+}
+
+body.dark-mode .ip-badge-done {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .ip-question {
+    padding: 14px;
+  }
+
+  .ip-answer {
+    padding: 14px;
+  }
+
+  .ip-question-text {
+    font-size: 13px;
+  }
+}
