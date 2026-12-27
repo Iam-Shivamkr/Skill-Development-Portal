@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Resume Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="page-heading">
+    <div>
+        <h1>Professional Resume Builder</h1>
+        <p>Create a professional resume using your own details.</p>
+    </div>
+
+    <button type="button" id="printButton">
+        Print / Save PDF
+    </button>
+</header>
+
+<!-- Resume input form -->
+
+<section class="editor">
+
+    <h2>Enter Your Details</h2>
+
+    <form id="resumeForm" autocomplete="off">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="nameInput">Full Name</label>
+                <input type="text"
+                       id="nameInput"
+                       name="resume_fullname"
+                       placeholder="Enter your full name"
+                       autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="roleInput">Job Title</label>
+                <input type="text"
+                       id="roleInput"
+                       name="resume_jobtitle"
+                       placeholder="Enter your job title"
+                       autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="emailInput">Email</label>
+                <input type="email"
+                       id="emailInput"
+                       name="resume_contact_email"
+                       placeholder="Enter your email address"
+                       autocomplete="off"
+                       autocapitalize="none"
+                       spellcheck="false">
+            </div>
+
+            <div class="field">
+                <label for="phoneInput">Phone Number</label>
+                <input type="tel"
+                       id="phoneInput"
+                       name="resume_contact_phone"
+                       placeholder="Enter your phone number"
+                       autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="locationInput">Location</label>
+                <input type="text"
+                       id="locationInput"
+                       placeholder="City, State"
+                       autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="photoInput">Profile Photo</label>
+                <input type="file"
+                       id="photoInput"
+                       accept="image/*">
+            </div>
+
+            <div class="field full">
+                <label for="profileInput">Career Objective / Profile</label>
+                <textarea id="profileInput"
+                          placeholder="Write your career objective"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="educationInput">Education</label>
+                <textarea id="educationInput"
+                          placeholder="Enter your education details"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="skillsInput">Technical Skills</label>
+                <textarea id="skillsInput"
+                          placeholder="Enter one skill per line"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="experienceInput">Internship / Experience</label>
+                <textarea id="experienceInput"
+                          placeholder="Enter your internship or work experience"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="projectsInput">Projects</label>
+                <textarea id="projectsInput"
+                          placeholder="Enter your project details"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="certInput">Certifications & Achievements</label>
+                <textarea id="certInput"
+                          placeholder="Enter your certifications and achievements"></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="languagesInput">Languages</label>
+                <input type="text"
+                       id="languagesInput"
+                       placeholder="Enter the languages you know">
+            </div>
+
+            <div class="field full">
+                <label for="referencesInput">References (Optional)</label>
+                <textarea id="referencesInput"
+                          placeholder="Enter reference details"></textarea>
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="actions">
+
+        <button type="button" id="updateButton">
+            Update Resume
+        </button>
+
+        <button type="button" class="clear-btn" id="clearButton">
+            Clear All Details
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Resume preview -->
+
+<main class="resume">
+
+    <aside class="sidebar">
+
+        <div class="photo" id="photoPreview">
+            Your Photo
+        </div>
+
+        <section class="side-section">
+            <h3>Contact</h3>
+            <p id="contactPreview"></p>
+        </section>
+
+        <section class="side-section">
+            <h3>Education</h3>
+            <p id="educationPreview"></p>
+        </section>
+
+        <section class="side-section">
+            <h3>Skills</h3>
+            <ul id="skillsPreview"></ul>
+        </section>
+
+        <section class="side-section">
+            <h3>Languages</h3>
+            <p id="languagesPreview"></p>
+        </section>
+
+    </aside>
+
+    <div class="resume-main">
+
+        <header class="top-header">
+            <h1 id="namePreview"></h1>
+            <p id="rolePreview"></p>
+        </header>
+
+        <section class="main-section">
+            <h3>Profile</h3>
+            <p id="profilePreview"></p>
+        </section>
+
+        <section class="main-section">
+            <h3>Work Experience</h3>
+            <p id="experiencePreview"></p>
+        </section>
+
+        <section class="main-section">
+            <h3>Projects</h3>
+            <div id="projectsPreview"></div>
+        </section>
+
+        <section class="main-section">
+            <h3>Certifications & Achievements</h3>
+            <p id="certPreview"></p>
+        </section>
+
+        <section class="main-section" id="referencesSection">
+            <h3>References</h3>
+            <p id="referencesPreview"></p>
+        </section>
+
+    </div>
+
+</main>
+
+<p class="hint">
+    Enter your details and click Update Resume to see the preview.
+</p>
+
+<script src="script.js"></script>
+
+</body>
+</html>
