@@ -5,84 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skill Assessment Module</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="questions.js" defer></script>
     <script src="script.js" defer></script>
   </head>
 
   <body>
     <h1>Skill Assessment Module</h1>
-    <div class="screen-one">
+
+    <!-- Screen one: choose a skill -->
+    <div class="screen screen-one">
       <h2>Evaluate your Frontend Development Skills</h2>
-      <p>Test yourself by selecting one of the skills</p>
+      <p class="intro">Test yourself by selecting one of the skills</p>
 
-      <div class="skills">
-        <!-- HTML -->
-        <div class="HTML">
-          <input id="html-choice" name="choice" type="radio" value="html" />
-          <label for="html-choice">HTML</label>
-        </div>
-
-        <!-- CSS -->
-        <div class="CSS">
-          <input id="css-choice" name="choice" type="radio" value="css" />
-          <label for="css-choice">CSS</label>
-        </div>
-
-        <!-- JavaScript -->
-        <div class="JAVASCRIPT">
-          <input
-            id="javascript-choice"
-            name="choice"
-            type="radio"
-            value="javascript"
-          />
-          <label for="javascript-choice">JavaScript</label>
-        </div>
+      <div class="choices">
+        <label><input type="radio" name="choice" value="html" /> HTML</label>
+        <label><input type="radio" name="choice" value="css" /> CSS</label>
+        <label
+          ><input type="radio" name="choice" value="javascript" />
+          JavaScript</label
+        >
       </div>
-      <!-- Button that will take us to the quiz -->
-      <button id="next-screen">Next</button>
-      <p id="error-message"></div>
+
+      <button id="next-screen" type="button">Next</button>
+      <p id="error-message" class="error"></p>
     </div>
 
-    <!-- Screen-two-->
-    <div class="screen-two" hidden>
+    <!-- Screen two: choose a difficulty -->
+    <div class="screen screen-two" hidden>
       <h2>Difficulty Level</h2>
 
-      <div class="difficulty-options">
-        <div>
-          <input
-            id="beginner"
-            name="difficulty"
-            type="radio"
-            value="beginner"
-          />
-          <label for="beginner">Beginner</label>
-        </div>
-
-        <div>
-          <input
-            id="intermediate"
-            name="difficulty"
-            type="radio"
-            value="intermediate"
-          />
-          <label for="intermediate">Intermediate</label>
-        </div>
-
-        <div>
-          <input
-            id="advanced"
-            name="difficulty"
-            type="radio"
-            value="advanced"
-          />
-          <label for="advanced">Advanced</label>
-        </div>
+      <div class="choices">
+        <label
+          ><input type="radio" name="difficulty" value="beginner" />
+          Beginner</label
+        >
+        <label
+          ><input type="radio" name="difficulty" value="intermediate" />
+          Intermediate</label
+        >
+        <label
+          ><input type="radio" name="difficulty" value="advanced" />
+          Advanced</label
+        >
       </div>
 
-      <div class="screen-two-navigation">
-        <button class="btn-previous" type="button">Previous</button>
-        <button type="button">Next</button>
+      <div class="navigation">
+        <button id="previous-screen" type="button">Previous</button>
+        <button id="start-quiz" type="button">Start Quiz</button>
       </div>
+      <p id="difficulty-error" class="error"></p>
+    </div>
+
+    <!-- Screen three: one question at a time -->
+    <div class="screen screen-three" hidden>
+      <p id="progress" class="intro"></p>
+      <h2 id="question-text"></h2>
+      <div id="options" class="options"></div>
+      <button id="next-question" type="button">Next</button>
+      <p id="answer-error" class="error"></p>
+    </div>
+
+    <!-- Screen four: results -->
+    <div class="screen screen-four" hidden>
+      <h2>Your Results</h2>
+      <p id="result-topic" class="intro"></p>
+      <p id="result-score" class="score"></p>
+      <p id="result-level" class="level"></p>
+      <button id="restart" type="button">Try another quiz</button>
     </div>
   </body>
 </html>
