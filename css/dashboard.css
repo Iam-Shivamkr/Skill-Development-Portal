@@ -730,3 +730,51 @@ body.dark-mode .portal-main {
     min-height: 220px;
   }
 }
+.portal-body {
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+  --cream: #fff7ed;
+  --white: #ffffff;
+  --charcoal: #1f2937;
+  --text: #111827;
+  --muted: #6b7280;
+  --green: #16a34a;
+
+  background: var(--cream);
+  color: var(--text);
+}
+
+.sidebar {
+  background: var(--charcoal);
+}
+
+.stat-card,
+.panel-card,
+.quick-module {
+  background: var(--white);
+  color: var(--text);
+}
+
+.learning-progress {
+  margin-top: 18px;
+}
+
+.learning-progress p {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.learning-progress progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--orange);
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+}
+
+.success-status {
+  color: var(--green);
+}
