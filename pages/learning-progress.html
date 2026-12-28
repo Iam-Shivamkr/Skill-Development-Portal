@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Learning Progress &amp; Certificates | SkillUp Portal</title>
+    <meta
+      name="description"
+      content="Track your skill learning progress, weekly activity, milestones, achievements, and download verified completion certificates on the Skill Development Portal."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Cpath d='M43.8 20.2c-3-2.8-7.1-4.2-12.1-4.2-7.7 0-13.2 3.9-13.2 9.8 0 5.2 3.8 7.8 12.3 9.6 4.8 1 6.3 1.9 6.3 3.7 0 2.1-2.1 3.4-5.6 3.4-4.5 0-8.4-1.7-11.6-5l-4.7 6c4.1 4.2 9.8 6.4 16.2 6.4 8.4 0 13.8-4.2 13.8-10.8 0-5.6-3.7-8.4-12.5-10.2-4.6-.9-6.1-1.7-6.1-3.3 0-1.7 1.8-2.7 5-2.7 3.5 0 6.5 1.2 9.2 3.6l3-6.3z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/learning-progress.css" />
+  </head>
+  <body class="lp-body">
+    <!-- Top Portal Header (Matches SkillUp Student Portal design system) -->
+    <header class="lp-header" role="banner">
+      <div class="lp-header-left">
+        <button
+          type="button"
+          class="lp-sidebar-toggle"
+          id="lpSidebarToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="lpSidebar"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a class="lp-brand" href="#overview" aria-label="SkillUp Learning Progress Home">
+          <span class="lp-brand-mark" aria-hidden="true">S</span>
+          <span class="lp-brand-text">Skill<span>Up</span></span>
+        </a>
+        <span class="lp-pill-badge">STUDENT PORTAL</span>
+      </div>
+
+      <div class="lp-header-right">
+        <span class="lp-module-tag" title="Member 6 Module">Member 6 · Progress Module</span>
+        <button
+          type="button"
+          class="lp-user-chip"
+          id="lpEditNameTrigger"
+          title="Click to edit student name"
+          aria-label="Edit student profile name"
+        >
+          <span class="lp-user-avatar" id="lpUserAvatar" aria-hidden="true">SK</span>
+          <span class="lp-user-name" id="lpHeaderUserName">Shivam Kumar</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <button
+      type="button"
+      class="lp-sidebar-backdrop"
+      id="lpSidebarBackdrop"
+      aria-label="Close navigation menu"
+    ></button>
+
+    <!-- Portal Layout -->
+    <div class="lp-layout">
+      <!-- Isolated Module Sidebar -->
+      <aside class="lp-sidebar" id="lpSidebar" aria-label="Module Navigation">
+        <button
+          type="button"
+          class="lp-sidebar-close"
+          id="lpSidebarClose"
+          aria-label="Close navigation menu"
+        >
+          &times;
+        </button>
+
+        <div class="lp-side-label">PROGRESS &amp; CERTIFICATE</div>
+        <nav class="lp-side-nav" id="lpSideNav">
+          <a class="lp-side-link active" href="#overview" data-section="overview">
+            <span class="lp-side-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span>Overview</span>
+          </a>
+
+          <a class="lp-side-link" href="#skills-progress" data-section="skills-progress">
+            <span class="lp-side-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <span>Skill Progress</span>
+          </a>
+
+          <a class="lp-side-link" href="#visualizations" data-section="visualizations">
+            <span class="lp-side-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </span>
+            <span>Analytics &amp; Charts</span>
+          </a>
+
+          <a class="lp-side-link" href="#achievements" data-section="achievements">
+            <span class="lp-side-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            <span>Achievements</span>
+          </a>
+
+          <a class="lp-side-link" href="#certificates" data-section="certificates">
+            <span class="lp-side-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m7 9 3 2 3-2" />
+                <line x1="7" y1="15" x2="17" y2="15" />
+              </svg>
+            </span>
+            <span>My Certificates</span>
+            <span class="lp-side-count" id="lpSidebarCertCount">0</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Compact Live Summary -->
+        <div class="lp-sidebar-widget">
+          <div class="lp-sidebar-widget-head">
+            <span>Overall Progress</span>
+            <strong id="lpSidebarPercent">0%</strong>
+          </div>
+          <div class="lp-mini-track" role="progressbar" aria-label="Overall progress" id="lpSidebarProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="lp-mini-fill" id="lpSidebarProgressFill"></div>
+          </div>
+          <p id="lpSidebarMeta">0 of 0 lessons completed</p>
+        </div>
+
+        <div class="lp-sidebar-bottom">
+          <button type="button" class="lp-side-action" id="lpLogStudyBtn">
+            <span aria-hidden="true">⏱</span> Log +0.5 hr Study
+          </button>
+          <button type="button" class="lp-side-action lp-side-action-muted" id="lpResetDemoBtn">
+            <span aria-hidden="true">↺</span> Reset Demo Data
+          </button>
+          <div class="lp-side-note">
+            Data persists locally in your browser via <code>localStorage</code>.
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Module Content -->
+      <main class="lp-main" id="lpMain">
+        <!-- Quick Anchor Pills for Tablet & Mobile -->
+        <div class="lp-quick-tabs" role="navigation" aria-label="Section shortcuts">
+          <a href="#overview" class="lp-quick-tab active" data-section="overview">Overview</a>
+          <a href="#skills-progress" class="lp-quick-tab" data-section="skills-progress">Skills</a>
+          <a href="#visualizations" class="lp-quick-tab" data-section="visualizations">Charts</a>
+          <a href="#achievements" class="lp-quick-tab" data-section="achievements">Badges</a>
+          <a href="#certificates" class="lp-quick-tab" data-section="certificates">Certificates</a>
+        </div>
+
+        <!-- ==============================
+             SECTION 1: OVERVIEW & KPI CARDS
+        ================================ -->
+        <section id="overview" class="lp-section">
+          <div class="lp-page-heading">
+            <div>
+              <div class="lp-kicker">
+                <i aria-hidden="true"></i>
+                ACHIEVEMENT MODULE · LEARNING ANALYTICS
+              </div>
+              <h1 class="lp-title">My Learning Progress</h1>
+              <p class="lp-welcome" id="lpWelcomeMessage">
+                Welcome back, <strong>Shivam Kumar</strong>! Here is your real-time skill progress, milestones, and earned certificates.
+              </p>
+            </div>
+            <div class="lp-heading-actions">
+              <button type="button" class="lp-btn lp-btn-ghost" id="lpOpenNameModalBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                Student Name
+              </button>
+              <a href="#certificates" class="lp-btn lp-btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                View Certificates
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlight Hero Progress Banner -->
+          <div class="lp-hero-banner">
+            <div class="lp-hero-left">
+              <div class="lp-hero-ring-wrap">
+                <svg class="lp-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle class="lp-ring-track" cx="70" cy="70" r="56" />
+                  <circle class="lp-ring-progress" id="lpHeroRingFill" cx="70" cy="70" r="56" />
+                </svg>
+                <div class="lp-ring-center">
+                  <span class="lp-ring-value" id="lpHeroPercent">0%</span>
+                  <span class="lp-ring-label">Overall</span>
+                </div>
+              </div>
+              <div class="lp-hero-copy">
+                <span class="lp-hero-chip" id="lpHeroStatusChip">Active Learner</span>
+                <h2 id="lpHeroHeadline">Keep up the momentum!</h2>
+                <p id="lpHeroSubtext">
+                  You have completed 0 of 0 lessons across 0 enrolled skills.
+                </p>
+                <div class="lp-hero-inline-stats">
+                  <div>
+                    <strong id="lpHeroStreak">0 days</strong>
+                    <span>Current Streak</span>
+                  </div>
+                  <div class="lp-hero-divider" aria-hidden="true"></div>
+                  <div>
+                    <strong id="lpHeroCerts">0</strong>
+                    <span>Certificates Earned</span>
+                  </div>
+                  <div class="lp-hero-divider" aria-hidden="true"></div>
+                  <div>
+                    <strong id="lpHeroBadges">0 / 6</strong>
+                    <span>Badges Unlocked</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-hero-right">
+              <div class="lp-goal-mini">
+                <div class="lp-goal-mini-head">
+                  <span>Weekly Study Goal</span>
+                  <strong id="lpWeeklyGoalText">0 / 12 hrs</strong>
+                </div>
+                <div class="lp-progress-track lp-progress-track-light">
+                  <div class="lp-progress-fill lp-fill-orange" id="lpWeeklyGoalFill"></div>
+                </div>
+                <p class="lp-goal-mini-note" id="lpWeeklyGoalNote">Log study hours to reach your weekly target.</p>
+                <button type="button" class="lp-btn lp-btn-light-sm" id="lpHeroLogHourBtn">
+                  + Log 0.5 hr Today
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Stat KPI Cards -->
+          <div class="lp-kpi-grid" aria-label="Learning Progress Summary Metrics">
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">Overall Completion</span>
+                <span class="lp-kpi-icon lp-bg-orange" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatOverall">0%</div>
+              <div class="lp-kpi-foot" id="lpStatOverallSub">0 / 0 lessons done</div>
+            </article>
+
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">Total Enrolled Skills</span>
+                <span class="lp-kpi-icon lp-bg-purple" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatTotalSkills">0</div>
+              <div class="lp-kpi-foot">Active learning pathways</div>
+            </article>
+
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">Completed Skills</span>
+                <span class="lp-kpi-icon lp-bg-green" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatCompleted">0</div>
+              <div class="lp-kpi-foot">Certificates unlocked</div>
+            </article>
+
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">In Progress</span>
+                <span class="lp-kpi-icon lp-bg-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatInProgress">0</div>
+              <div class="lp-kpi-foot">Currently studying</div>
+            </article>
+
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">Pending Skills</span>
+                <span class="lp-kpi-icon lp-bg-amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatPending">0</div>
+              <div class="lp-kpi-foot">Ready to get started</div>
+            </article>
+
+            <article class="lp-kpi-card">
+              <div class="lp-kpi-top">
+                <span class="lp-kpi-label">Total Learning Hours</span>
+                <span class="lp-kpi-icon lp-bg-teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  </svg>
+                </span>
+              </div>
+              <div class="lp-kpi-value" id="lpStatHours">0h</div>
+              <div class="lp-kpi-foot" id="lpStatHoursSub">Across all skills</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==============================
+             SECTION 2: SKILL PROGRESS CARDS
+        ================================ -->
+        <section id="skills-progress" class="lp-section">
+          <div class="lp-section-header">
+            <div>
+              <h2>Skill-wise Progress</h2>
+              <p>Track lesson milestones and update your progress interactively — charts, badges, and certificates recalculate automatically.</p>
+            </div>
+            <div class="lp-filter-bar" role="tablist" aria-label="Filter skills by status">
+              <button type="button" class="lp-filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="lp-filter-btn" data-skill-filter="completed" role="tab" aria-selected="false">Completed</button>
+              <button type="button" class="lp-filter-btn" data-skill-filter="in-progress" role="tab" aria-selected="false">In Progress</button>
+              <button type="button" class="lp-filter-btn" data-skill-filter="pending" role="tab" aria-selected="false">Pending</button>
+            </div>
+          </div>
+
+          <div class="lp-skills-grid" id="lpSkillsGrid" aria-live="polite"></div>
+          <div class="lp-empty-state" id="lpSkillsEmpty" hidden>
+            <div class="lp-empty-icon" aria-hidden="true">📂</div>
+            <h3>No skills in this filter</h3>
+            <p>Select another status filter to view your enrolled skills.</p>
+          </div>
+        </section>
+
+        <!-- ==============================
+             SECTION 3: VISUALIZATIONS
+        ================================ -->
+        <section id="visualizations" class="lp-section">
+          <div class="lp-section-header">
+            <div>
+              <h2>Progress Analytics &amp; Insights</h2>
+              <p>Live charts generated purely with HTML, CSS, SVG, and Vanilla JavaScript — no external chart libraries.</p>
+            </div>
+          </div>
+
+          <div class="lp-charts-grid">
+            <!-- Chart 1: Skill-wise Horizontal Progress Bars -->
+            <article class="lp-panel lp-chart-span-2">
+              <div class="lp-panel-head">
+                <div>
+                  <h3>Skill-wise Completion Breakdown</h3>
+                  <p>Completion percentage across each enrolled pathway</p>
+                </div>
+                <span class="lp-soft-pill" id="lpChartAvgPill">Avg: 0%</span>
+              </div>
+              <div class="lp-bar-list" id="lpHorizontalBars"></div>
+            </article>
+
+            <!-- Chart 2: Completed vs In Progress vs Pending Donut -->
+            <article class="lp-panel">
+              <div class="lp-panel-head">
+                <div>
+                  <h3>Skills Status Mix</h3>
+                  <p>Completed vs in progress vs pending</p>
+                </div>
+              </div>
+              <div class="lp-donut-layout">
+                <div class="lp-donut-wrap">
+                  <svg class="lp-donut-svg" viewBox="0 0 180 180" id="lpStatusDonut" role="img" aria-label="Skill status breakdown chart">
+                    <circle class="lp-donut-bg" cx="90" cy="90" r="68" />
+                  </svg>
+                  <div class="lp-donut-center">
+                    <strong id="lpDonutTotal">0</strong>
+                    <span>Skills</span>
+                  </div>
+                </div>
+                <ul class="lp-donut-legend" id="lpStatusLegend"></ul>
+              </div>
+            </article>
+
+            <!-- Chart 3: Weekly Learning Activity -->
+            <article class="lp-panel lp-chart-span-2">
+              <div class="lp-panel-head">
+                <div>
+                  <h3>Weekly Learning Activity</h3>
+                  <p>Hours studied over the last 7 days</p>
+                </div>
+                <div class="lp-panel-head-right">
+                  <span class="lp-soft-pill lp-soft-pill-orange" id="lpWeeklyTotalPill">0 hrs this week</span>
+                </div>
+              </div>
+              <div class="lp-activity-chart" id="lpWeeklyChart" role="img" aria-label="Weekly learning activity bar chart"></div>
+            </article>
+
+            <!-- Chart 4: Learning Statistics Summary -->
+            <article class="lp-panel">
+              <div class="lp-panel-head">
+                <div>
+                  <h3>Learning Statistics</h3>
+                  <p>Key performance indicators</p>
+                </div>
+              </div>
+              <ul class="lp-stat-list" id="lpStatsSummary"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==============================
+             SECTION 4: ACHIEVEMENTS
+        ================================ -->
+        <section id="achievements" class="lp-section">
+          <div class="lp-section-header">
+            <div>
+              <h2>Achievements &amp; Milestones</h2>
+              <p>Badges unlock automatically as you complete lessons, build streaks, and finish skill pathways.</p>
+            </div>
+            <div class="lp-achievement-counter">
+              <span id="lpAchievementsUnlockedText">0 of 6 Unlocked</span>
+              <div class="lp-mini-track">
+                <div class="lp-mini-fill" id="lpAchievementsProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lp-achievements-grid" id="lpAchievementsGrid"></div>
+        </section>
+
+        <!-- ==============================
+             SECTION 5: MY CERTIFICATES
+        ================================ -->
+        <section id="certificates" class="lp-section">
+          <div class="lp-section-header">
+            <div>
+              <h2>My Certificates</h2>
+              <p>Preview, print, and download verified PDF certificates for every completed skill course.</p>
+            </div>
+          </div>
+
+          <!-- Search & Filter Toolbar -->
+          <div class="lp-cert-toolbar">
+            <div class="lp-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="lpCertSearch"
+                placeholder="Search certificates by course, category, or ID..."
+                aria-label="Search certificates"
+              />
+            </div>
+
+            <div class="lp-cert-controls">
+              <select id="lpCertCategoryFilter" class="lp-select" aria-label="Filter certificates by category">
+                <option value="all">All Categories</option>
+              </select>
+
+              <select id="lpCertStatusFilter" class="lp-select" aria-label="Filter certificates by availability">
+                <option value="earned">Earned Only</option>
+                <option value="all">All (incl. Locked)</option>
+                <option value="locked">In Progress / Locked</option>
+              </select>
+
+              <select id="lpCertSort" class="lp-select" aria-label="Sort certificates">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Course A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lp-cert-grid" id="lpCertGrid" aria-live="polite"></div>
+
+          <div class="lp-empty-state" id="lpCertEmpty" hidden>
+            <div class="lp-empty-icon" aria-hidden="true">🎓</div>
+            <h3 id="lpCertEmptyTitle">No matching certificates</h3>
+            <p id="lpCertEmptyText">Try clearing your search or complete a skill to unlock a new certificate.</p>
+            <button type="button" class="lp-btn lp-btn-ghost" id="lpClearCertFiltersBtn">Clear Filters</button>
+          </div>
+
+          <div class="lp-notice-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>
+              <strong>Demo Certificate Notice:</strong> Certificates generated by this frontend module are for Skill Development Portal demonstration and college project presentation purposes. Downloaded PDFs are generated 100% client-side with no backend required.
+            </span>
+          </div>
+        </section>
+
+        <!-- Portal Footer -->
+        <footer class="lp-footer">
+          <span>SkillUp Student Portal · Member 6: Learning Progress &amp; Certificate Module</span>
+          <span>Pure HTML5 · CSS3 · Vanilla JavaScript</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- ==============================
+         CERTIFICATE PREVIEW MODAL
+    ================================ -->
+    <div
+      class="lp-modal-overlay"
+      id="lpCertModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lpCertModalTitle"
+      hidden
+    >
+      <div class="lp-modal-dialog lp-modal-cert">
+        <div class="lp-modal-header">
+          <div>
+            <span class="lp-modal-kicker">VERIFIED PREVIEW</span>
+            <h2 id="lpCertModalTitle">Certificate of Completion</h2>
+          </div>
+          <button
+            type="button"
+            class="lp-modal-close"
+            id="lpCertModalClose"
+            aria-label="Close certificate preview"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="lp-modal-body lp-cert-preview-scroll">
+          <!-- Printable Professional Certificate Document -->
+          <div class="lp-certificate-sheet" id="lpPrintableCertificate">
+            <div class="lp-cert-inner-border">
+              <span class="lp-corner lp-corner-tl" aria-hidden="true"></span>
+              <span class="lp-corner lp-corner-tr" aria-hidden="true"></span>
+              <span class="lp-corner lp-corner-bl" aria-hidden="true"></span>
+              <span class="lp-corner lp-corner-br" aria-hidden="true"></span>
+
+              <div class="lp-cert-watermark" aria-hidden="true">SKILLUP</div>
+
+              <div class="lp-cert-brand-row">
+                <span class="lp-cert-logo-mark" aria-hidden="true">S</span>
+                <div class="lp-cert-brand-copy">
+                  <strong>SKILL DEVELOPMENT PORTAL</strong>
+                  <span>SkillUp Learning Excellence Program</span>
+                </div>
+              </div>
+
+              <div class="lp-cert-divider" aria-hidden="true">
+                <span></span>
+                <em>★</em>
+                <span></span>
+              </div>
+
+              <h3 class="lp-cert-heading">Certificate of Completion</h3>
+              <p class="lp-cert-subtitle">This certificate is proudly presented to</p>
+
+              <div class="lp-cert-student-name" id="lpPreviewStudentName">Shivam Kumar</div>
+              <div class="lp-cert-name-line" aria-hidden="true"></div>
+
+              <p class="lp-cert-body-text">
+                for successfully completing all required lessons, practical milestones, and guided modules in the skill course
+              </p>
+
+              <div class="lp-cert-course-title" id="lpPreviewCourseName">Java Programming</div>
+              <div class="lp-cert-course-meta" id="lpPreviewCourseMeta">
+                Programming · 20 Lessons · 18.5 Learning Hours
+              </div>
+
+              <div class="lp-cert-footer-grid">
+                <div class="lp-cert-sig-block">
+                  <div class="lp-cert-signature" aria-hidden="true">R. Sharma</div>
+                  <div class="lp-cert-sig-line"></div>
+                  <strong>Dr. Rajesh Sharma</strong>
+                  <span>Program Director, SkillUp</span>
+                </div>
+
+                <div class="lp-cert-seal-block" aria-hidden="true">
+                  <div class="lp-cert-seal">
+                    <div class="lp-cert-seal-inner">
+                      <span>VERIFIED</span>
+                      <strong>★ 2026 ★</strong>
+                      <span>SKILLUP</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lp-cert-sig-block">
+                  <div class="lp-cert-signature lp-cert-sig-alt" aria-hidden="true">A. Verma</div>
+                  <div class="lp-cert-sig-line"></div>
+                  <strong>Ananya Verma</strong>
+                  <span>Portal Coordinator</span>
+                </div>
+              </div>
+
+              <div class="lp-cert-id-strip">
+                <div>
+                  <span class="lp-cert-meta-label">DATE OF COMPLETION</span>
+                  <strong id="lpPreviewDate">Dec 18, 2026</strong>
+                </div>
+                <div>
+                  <span class="lp-cert-meta-label">CERTIFICATE ID</span>
+                  <strong id="lpPreviewCertId">SKUP-2026-JAVA-4821</strong>
+                </div>
+                <div>
+                  <span class="lp-cert-meta-label">STATUS</span>
+                  <strong class="lp-cert-verified-text">● Verified Completion</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-modal-footer">
+          <div class="lp-modal-meta-note" id="lpModalMetaNote">Ready to download as A4 landscape PDF</div>
+          <div class="lp-modal-actions">
+            <button type="button" class="lp-btn lp-btn-ghost" id="lpModalPrintBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              Print
+            </button>
+            <button type="button" class="lp-btn lp-btn-ghost" id="lpModalPngBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Download PNG
+            </button>
+            <button type="button" class="lp-btn lp-btn-primary" id="lpModalPdfBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         EDIT STUDENT NAME MODAL
+    ================================ -->
+    <div
+      class="lp-modal-overlay"
+      id="lpNameModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lpNameModalTitle"
+      hidden
+    >
+      <div class="lp-modal-dialog lp-modal-sm">
+        <div class="lp-modal-header">
+          <div>
+            <span class="lp-modal-kicker">PERSONALIZE MODULE</span>
+            <h2 id="lpNameModalTitle">Update Student Name</h2>
+          </div>
+          <button
+            type="button"
+            class="lp-modal-close"
+            id="lpNameModalClose"
+            aria-label="Close name editor"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="lpNameForm" class="lp-modal-body">
+          <p class="lp-form-hint">
+            This name appears in your dashboard greeting and on all previewed &amp; downloaded certificates.
+          </p>
+          <label class="lp-label" for="lpStudentNameInput">Full Name</label>
+          <input
+            type="text"
+            id="lpStudentNameInput"
+            class="lp-input"
+            maxlength="60"
+            required
+            placeholder="e.g., Shivam Kumar"
+          />
+          <div class="lp-name-form-actions">
+            <button type="button" class="lp-btn lp-btn-ghost" id="lpNameCancelBtn">Cancel</button>
+            <button type="submit" class="lp-btn lp-btn-primary">Save Name</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="lp-toast-container" id="lpToastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="../js/learning-progress.js"></script>
+  </body>
+</html>
