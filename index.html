@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Assessment Module</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <h1>Skill Assessment Module</h1>
+    <div class="screen-one">
+      <h2>Evaluate your Frontend Development Skills</h2>
+      <p>Test yourself by selecting one of the skills</p>
+
+      <div class="skills">
+        <!-- HTML -->
+        <div class="HTML">
+          <input id="html-choice" name="choice" type="radio" value="html" />
+          <label for="html-choice">HTML</label>
+        </div>
+
+        <!-- CSS -->
+        <div class="CSS">
+          <input id="css-choice" name="choice" type="radio" value="css" />
+          <label for="css-choice">CSS</label>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="JAVASCRIPT">
+          <input
+            id="javascript-choice"
+            name="choice"
+            type="radio"
+            value="javascript"
+          />
+          <label for="javascript-choice">JavaScript</label>
+        </div>
+      </div>
+      <!-- Button that will take us to the quiz -->
+      <button id="next-screen">Next</button>
+      <p id="error-message"></div>
+    </div>
+
+    <!-- Screen-two-->
+    <div class="screen-two" hidden>
+      <h2>Difficulty Level</h2>
+
+      <div class="difficulty-options">
+        <div>
+          <input
+            id="beginner"
+            name="difficulty"
+            type="radio"
+            value="beginner"
+          />
+          <label for="beginner">Beginner</label>
+        </div>
+
+        <div>
+          <input
+            id="intermediate"
+            name="difficulty"
+            type="radio"
+            value="intermediate"
+          />
+          <label for="intermediate">Intermediate</label>
+        </div>
+
+        <div>
+          <input
+            id="advanced"
+            name="difficulty"
+            type="radio"
+            value="advanced"
+          />
+          <label for="advanced">Advanced</label>
+        </div>
+      </div>
+
+      <div class="screen-two-navigation">
+        <button class="btn-previous" type="button">Previous</button>
+        <button type="button">Next</button>
+      </div>
+    </div>
+  </body>
+</html>

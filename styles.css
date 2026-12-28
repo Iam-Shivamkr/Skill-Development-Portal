@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff7ed;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.screen-one,
+.screen-two {
+  background-color: whitesmoke;
+  margin: 150px auto 0 auto;
+  padding: 30px;
+  width: 50%;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px 3px black;
+}
+
+.skills {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  margin: 20px 0 0 0;
+}
+
+.difficulty-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.screen-two-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.screen-two-navigation button {
+  margin: 0;
+  width: auto;
+  min-width: 100px;
+}
+
+#error-message {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+h1 {
+  background-color: #f97316;
+  padding: 30px 0;
+  color: #111827;
+  text-align: center;
+}
+
+h2 {
+  color: #111827;
+  text-align: center;
+}
+
+h2 + p {
+  color: #6b7280;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+label {
+  font-weight: bold;
+}
+
+button {
+  display: block;
+  background-color: #f97316;
+  color: white;
+  width: 10%;
+  margin: 20px auto 0 auto;
+  padding: 7px;
+  border: 3px solid #f97316;
+  border-radius: 3px;
+}
+
+button:hover {
+  cursor: pointer;
+  background-color: #ea580c;
+  border: 3px solid #ea580c;
+  box-shadow: 0px 0px 5px 2px #ea580c;
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* Responsive Web Design */
+@media (max-width: 480px) {
+  .screen-one,
+  .screen-two {
+    width: 90%;
+  }
+
+  #next-screen {
+    width: 40%;
+  }
+}
