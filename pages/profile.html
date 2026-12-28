@@ -63,37 +63,159 @@
             </p>
           </div>
         </div>
-        <!-- Your code  -->
-<section class="card">
-  <h2>My Student Profile</h2>
-  <p>Apni details yahan update karke save karo.</p>
+        <div class="profile-page">
+          <section class="profile-hero">
+            <div class="profile-cover"></div>
+            <div class="profile-identity">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profileAvatar">SK</div>
+                <span class="profile-online" title="Profile active"></span>
+              </div>
+              <div class="profile-title">
+                <div class="profile-name-row">
+                  <h2 id="profileName">Shivam Kumar</h2>
+                  <span class="verified-badge" title="Verified student">✓</span>
+                </div>
+                <p id="profileRole">Frontend Developer · Team Lead</p>
+                <div class="profile-meta">
+                  <span id="profileLocation">India</span>
+                  <span class="meta-dot"></span>
+                  <span id="profileCourseMeta">Frontend Internship</span>
+                </div>
+              </div>
+              <a class="btn btn-primary profile-edit-link" href="#profileEditor">Edit Profile</a>
+            </div>
+          </section>
 
-  <form id="profileForm">
-    <div class="field">
-      <label for="pName">Your name</label>
-      <input id="pName" type="text" placeholder="Apna naam likho" required />
-    </div>
+          <section class="profile-stats" aria-label="Profile summary">
+            <article class="profile-stat-card">
+              <span class="profile-stat-icon orange">📚</span>
+              <div><strong id="profileEnrolled">0</strong><small>Skills Enrolled</small></div>
+            </article>
+            <article class="profile-stat-card">
+              <span class="profile-stat-icon blue">🧠</span>
+              <div><strong id="profileAssessment">—</strong><small>Assessment Score</small></div>
+            </article>
+            <article class="profile-stat-card">
+              <span class="profile-stat-icon green">🎯</span>
+              <div><strong id="profileCompleteness">72%</strong><small>Profile Complete</small></div>
+            </article>
+          </section>
 
-    <div class="field">
-      <label for="pEmail">Email</label>
-      <input id="pEmail" type="email" placeholder="Apna email likho" required />
-    </div>
+          <div class="profile-layout">
+            <div class="profile-main-column">
+              <section class="card profile-about-card">
+                <div class="profile-card-heading">
+                  <div>
+                    <span class="profile-section-kicker">ABOUT</span>
+                    <h2>About Me</h2>
+                  </div>
+                  <button class="profile-icon-button" type="button" id="aboutEdit" aria-label="Edit profile">✎</button>
+                </div>
+                <p id="profileBio">Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.</p>
+              </section>
 
-    <div class="field">
-      <label for="pCourse">Course</label>
-      <input id="pCourse" type="text" placeholder="Apna course likho" />
-    </div>
+              <section class="card profile-details-card" id="profileEditor">
+                <div class="profile-card-heading">
+                  <div>
+                    <span class="profile-section-kicker">PERSONAL INFORMATION</span>
+                    <h2>Profile Details</h2>
+                  </div>
+                </div>
 
-    <div class="field">
-      <label for="pGoal">Learning goal</label>
-      <textarea id="pGoal" placeholder="Tum kya seekhna chahte ho?"></textarea>
-    </div>
+                <form id="profileForm">
+                  <div class="profile-form-grid">
+                    <div class="field">
+                      <label for="pName">Full Name</label>
+                      <input id="pName" name="name" type="text" value="Shivam Kumar" required />
+                    </div>
+                    <div class="field">
+                      <label for="pRole">Professional Role</label>
+                      <input id="pRole" name="role" type="text" value="Frontend Developer · Team Lead" />
+                    </div>
+                    <div class="field">
+                      <label for="pEmail">Email Address</label>
+                      <input id="pEmail" name="email" type="email" placeholder="Add your email address" />
+                    </div>
+                    <div class="field">
+                      <label for="pPhone">Phone Number</label>
+                      <input id="pPhone" name="phone" type="tel" placeholder="Add your phone number" />
+                    </div>
+                    <div class="field">
+                      <label for="pLocation">Location</label>
+                      <input id="pLocation" name="location" type="text" value="India" />
+                    </div>
+                    <div class="field">
+                      <label for="pCourse">Current Course</label>
+                      <input id="pCourse" name="course" type="text" value="Frontend Development Internship" />
+                    </div>
+                    <div class="field">
+                      <label for="pInstitution">Institution / Organization</label>
+                      <input id="pInstitution" name="institution" type="text" value="Team Eklavya · SkillUp Portal" />
+                    </div>
+                    <div class="field">
+                      <label for="pGithub">GitHub Profile</label>
+                      <input id="pGithub" name="github" type="url" value="https://github.com/Iam-Shivamkr" />
+                    </div>
+                    <div class="field profile-full-field">
+                      <label for="pBio">About</label>
+                      <textarea id="pBio" name="bio" rows="3">Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.</textarea>
+                    </div>
+                    <div class="field profile-full-field">
+                      <label for="pGoal">Learning Goal</label>
+                      <textarea id="pGoal" name="goal" rows="3" placeholder="What do you want to achieve?">Become job-ready in frontend development and build accessible, responsive web applications.</textarea>
+                    </div>
+                    <div class="field profile-full-field">
+                      <label for="pSkills">Skills</label>
+                      <input id="pSkills" name="skills" type="text" value="HTML5, CSS3, JavaScript, Responsive Design, Git" />
+                    </div>
+                  </div>
 
-    <button class="btn btn-primary" type="submit">Save Profile</button>
-    <p id="profileMessage" role="status" aria-live="polite"></p>
-  </form>
-</section>
-        <!-- end your code  -->
+                  <div class="profile-form-actions">
+                    <span id="profileMessage" class="profile-save-message" role="status" aria-live="polite"></span>
+                    <button class="btn btn-primary" type="submit">Save Changes</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+
+            <aside class="profile-side-column">
+              <section class="card profile-snapshot">
+                <div class="profile-card-heading">
+                  <div>
+                    <span class="profile-section-kicker">OVERVIEW</span>
+                    <h2>Profile Snapshot</h2>
+                  </div>
+                </div>
+                <div class="snapshot-list">
+                  <div class="snapshot-item"><span>✉</span><div><small>Email</small><b id="snapshotEmail">Not added</b></div></div>
+                  <div class="snapshot-item"><span>☎</span><div><small>Phone</small><b id="snapshotPhone">Not added</b></div></div>
+                  <div class="snapshot-item"><span>⌂</span><div><small>Institution</small><b id="snapshotInstitution">Team Eklavya</b></div></div>
+                  <div class="snapshot-item"><span>◎</span><div><small>Location</small><b id="snapshotLocation">India</b></div></div>
+                </div>
+              </section>
+
+              <section class="card profile-skills-card">
+                <div class="profile-card-heading">
+                  <div>
+                    <span class="profile-section-kicker">EXPERTISE</span>
+                    <h2>Top Skills</h2>
+                  </div>
+                  <a href="skills.html">Manage</a>
+                </div>
+                <div class="profile-skill-list" id="profileSkillList"></div>
+              </section>
+
+              <section class="card profile-goal-card">
+                <span class="profile-section-kicker">CURRENT GOAL</span>
+                <h2>Learning Objective</h2>
+                <p id="profileGoalText">Become job-ready in frontend development and build accessible, responsive web applications.</p>
+                <div class="profile-goal-progress"><span></span></div>
+                <small id="profileGoalStatus">In progress · Keep learning</small>
+              </section>
+            </aside>
+          </div>
+        </div>
 
         <div class="portal-footer">
           SkillUp Student Portal · Frontend Internship Project · Team Eklavya

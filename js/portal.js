@@ -1,26 +1,194 @@
 document.addEventListener("DOMContentLoaded", () => {
   setupPortalSidebar();
+  const dashboardName = PortalStore.get("studentProfile")?.name || "Shivam Kumar";
+  const firstName = dashboardName.trim().split(/\s+/)[0] || "Shivam";
+  const dashboardWelcome = document.getElementById("dashboardWelcome");
+  if (dashboardWelcome)
+    dashboardWelcome.textContent = `Welcome back, ${firstName} 👋`;
+
+  const userChip = document.querySelector(".user-chip");
+  if (userChip)
+    userChip.innerHTML =
+      '<span class="user-circle">👨‍🎓</span> ' +
+      escapeHTML(dashboardName);
+
+  const dashboardEnrolled = PortalStore.get("enrolledSkills", []);
+  const dashboardAssessment = PortalStore.get("lastAssessment");
+  const enrolledCount = document.getElementById("enrolledCount");
+  if (enrolledCount) {
+    enrolledCount.textContent = dashboardEnrolled.length;
+    document.getElementById("enrolledMeta").textContent =
+      dashboardEnrolled.length
+        ? `${dashboardEnrolled.length} active learning ${
+            dashboardEnrolled.length === 1 ? "course" : "courses"
+          }`
+        : "Start your first course";
+  }
+
+  if (dashboardAssessment) {
+    const assessmentStat = document.getElementById("assessmentStat");
+    const assessmentMeta = document.getElementById("assessmentMeta");
+    if (assessmentStat)
+      assessmentStat.textContent = dashboardAssessment.score + "/5";
+    if (assessmentMeta)
+      assessmentMeta.textContent = dashboardAssessment.level + " level";
+  }
+
+  if (document.getElementById("dashboardOverall")) {
+    const courseProgress = [72, 45, 20];
+    const overall =
+      dashboardEnrolled.length || dashboardAssessment
+        ? Math.round(
+            courseProgress.reduce((sum, value) => sum + value, 0) /
+              courseProgress.length,
+          )
+        : 46;
+    document.getElementById("dashboardOverall").textContent = overall + "%";
+    document.getElementById("overallProgress").textContent = overall + "%";
+    const ring = document.getElementById("dashboardProgressRing");
+    if (ring)
+      ring.style.strokeDashoffset =
+        String(314 - (314 * overall) / 100);
+  }
+
+  const streak = 4;
+  document.getElementById("learningStreak") &&
+    (document.getElementById("learningStreak").textContent = streak + " days");
+  document.getElementById("dashboardStreakCopy") &&
+    (document.getElementById("dashboardStreakCopy").textContent =
+      streak + " learning days");
+
   const form = document.getElementById("profileForm");
   if (form) {
-    const saved = PortalStore.get("studentProfile");
-    if (saved) {
-      for (const [id, key] of [
-        ["pName", "name"],
-        ["pEmail", "email"],
-        ["pCourse", "course"],
-        ["pGoal", "goal"],
-      ])
-        if (saved[key]) document.getElementById(id).value = saved[key];
-    }
+    const defaults = {
+      name: "Shivam Kumar",
+      role: "Frontend Developer · Team Lead",
+      email: "",
+      phone: "",
+      location: "India",
+      course: "Frontend Development Internship",
+      institution: "Team Eklavya · SkillUp Portal",
+      github: "https://github.com/Iam-Shivamkr",
+      bio: "Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.",
+      goal: "Become job-ready in frontend development and build accessible, responsive web applications.",
+      skills: "HTML5, CSS3, JavaScript, Responsive Design, Git",
+    };
+    const profile = { ...defaults, ...(PortalStore.get("studentProfile") || {}) };
+    Object.entries(profile).forEach(([key, value]) => {
+      const field = form.elements[key];
+      if (field) field.value = value || "";
+    });
+
+    const renderProfile = () => {
+      const value = (key) => form.elements[key]?.value.trim() || "";
+      const name = value("name") || defaults.name;
+      const role = value("role") || defaults.role;
+      const email = value("email");
+      const phone = value("phone");
+      const location = value("location");
+      const course = value("course");
+      const institution = value("institution");
+      const bio = value("bio");
+      const goal = value("goal");
+      const skills = value("skills")
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter(Boolean);
+
+      document.getElementById("profileName").textContent = name;
+      document.getElementById("profileRole").textContent = role;
+      document.getElementById("profileLocation").textContent =
+        location || defaults.location;
+      document.getElementById("profileCourseMeta").textContent =
+        course || defaults.course;
+      document.getElementById("profileBio").textContent =
+        bio || defaults.bio;
+      document.getElementById("profileGoalText").textContent =
+        goal || defaults.goal;
+      document.getElementById("snapshotEmail").textContent =
+        email || "Not added";
+      document.getElementById("snapshotPhone").textContent =
+        phone || "Not added";
+      document.getElementById("snapshotInstitution").textContent =
+        institution || "Not added";
+      document.getElementById("snapshotLocation").textContent =
+        location || "Not added";
+
+      const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("");
+      document.getElementById("profileAvatar").textContent = initials || "SK";
+
+      const skillList = document.getElementById("profileSkillList");
+      skillList.innerHTML = "";
+      (skills.length ? skills : ["HTML5", "CSS3", "JavaScript"]).forEach(
+        (skill) => {
+          const chip = document.createElement("span");
+          chip.className = "profile-skill-chip";
+          chip.textContent = skill;
+          skillList.append(chip);
+        },
+      );
+
+      const completenessFields = [
+        name,
+        role,
+        email,
+        phone,
+        location,
+        course,
+        institution,
+        bio,
+        goal,
+        skills.join(","),
+      ];
+      const completeness = Math.round(
+        (completenessFields.filter((item) => String(item).trim()).length /
+          completenessFields.length) *
+          100,
+      );
+      document.getElementById("profileCompleteness").textContent =
+        completeness + "%";
+    };
+
+    const enrolled = PortalStore.get("enrolledSkills", []);
+    document.getElementById("profileEnrolled").textContent = enrolled.length;
+    const assessment = PortalStore.get("lastAssessment");
+    document.getElementById("profileAssessment").textContent = assessment
+      ? assessment.score + "/5"
+      : "—";
+
+    Array.from(form.elements).forEach((field) => {
+      if (field.tagName === "INPUT" || field.tagName === "TEXTAREA")
+        field.addEventListener("input", renderProfile);
+    });
+    document.getElementById("aboutEdit")?.addEventListener("click", () => {
+      document.getElementById("profileEditor").scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      form.elements.bio.focus();
+    });
+    renderProfile();
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      PortalStore.save("studentProfile", {
-        name: pName.value,
-        email: pEmail.value,
-        course: pCourse.value,
-        goal: pGoal.value,
+      const data = {};
+      Array.from(form.elements).forEach((field) => {
+        if (field.name) data[field.name] = field.value.trim();
       });
-      profileMessage.textContent = "Profile saved in this browser ✓";
+      PortalStore.save("studentProfile", data);
+      document.querySelector(".user-chip").innerHTML =
+        '<span class="user-circle">👨‍🎓</span> ' +
+        escapeHTML(data.name || defaults.name);
+      document.getElementById("profileMessage").textContent =
+        "Profile saved successfully";
+      setTimeout(() => {
+        document.getElementById("profileMessage").textContent = "";
+      }, 3000);
     });
   }
   const search = document.getElementById("skillSearch");
