@@ -64,7 +64,35 @@
           </div>
         </div>
         <!-- Your code  -->
+<section class="card">
+  <h2>My Student Profile</h2>
+  <p>Apni details yahan update karke save karo.</p>
 
+  <form id="profileForm">
+    <div class="field">
+      <label for="pName">Your name</label>
+      <input id="pName" type="text" placeholder="Apna naam likho" required />
+    </div>
+
+    <div class="field">
+      <label for="pEmail">Email</label>
+      <input id="pEmail" type="email" placeholder="Apna email likho" required />
+    </div>
+
+    <div class="field">
+      <label for="pCourse">Course</label>
+      <input id="pCourse" type="text" placeholder="Apna course likho" />
+    </div>
+
+    <div class="field">
+      <label for="pGoal">Learning goal</label>
+      <textarea id="pGoal" placeholder="Tum kya seekhna chahte ho?"></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save Profile</button>
+    <p id="profileMessage" role="status" aria-live="polite"></p>
+  </form>
+</section>
         <!-- end your code  -->
 
         <div class="portal-footer">
