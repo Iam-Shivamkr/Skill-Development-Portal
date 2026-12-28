@@ -29,7 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const assessmentStat = document.getElementById("assessmentStat");
     const assessmentMeta = document.getElementById("assessmentMeta");
     if (assessmentStat)
-      assessmentStat.textContent = dashboardAssessment.score + "/5";
+      assessmentStat.textContent =
+        dashboardAssessment.percentage !== undefined
+          ? dashboardAssessment.percentage + "%"
+          : dashboardAssessment.score + "/5";
     if (assessmentMeta)
       assessmentMeta.textContent = dashboardAssessment.level + " level";
   }
@@ -158,7 +161,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("profileEnrolled").textContent = enrolled.length;
     const assessment = PortalStore.get("lastAssessment");
     document.getElementById("profileAssessment").textContent = assessment
-      ? assessment.score + "/5"
+      ? assessment.percentage !== undefined
+        ? assessment.percentage + "%"
+        : assessment.score + "/5"
       : "—";
 
     Array.from(form.elements).forEach((field) => {
@@ -234,7 +239,12 @@ document.addEventListener("DOMContentLoaded", () => {
         score >= 4
           ? "Excellent work! Keep practicing and exploring new topics."
           : "Good start! Review the basics and try again.";
-      PortalStore.save("lastAssessment", { score, level });
+      PortalStore.save("lastAssessment", {
+        score,
+        total: 5,
+        percentage: Math.round((score / 5) * 100),
+        level,
+      });
     });
   const retry = document.getElementById("retryQuiz");
   if (retry)

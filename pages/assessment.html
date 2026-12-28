@@ -1,80 +1,1738 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Skill Assessment | SkillUp Portal</title>
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="../favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/dashboard.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
-  </head>
-  <body class="portal-body">
-    <header class="portal-header">
-      <div class="portal-header-left">
-        <a class="portal-brand" href="../index.html">Skill<span>Up</span></a
-        ><span class="pill">STUDENT PORTAL</span>
-      </div>
-      <div class="portal-header-right">
-        <a href="../index.html">← Public Website</a>
-        <div class="user-chip">
-          <span class="user-circle">👨‍🎓</span> Shivam Kumar
-        </div>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Assessment | SkillUp Portal</title>
 
-    <div class="portal-layout">
-      <aside class="sidebar">
-        <div class="side-label">WORKSPACE</div>
-        <a class="side-link" href="../dashboard.html"
-          ><span class="side-emoji">▦</span> Overview</a
-        >
-        <div class="side-label">LEARNING MODULES</div>
-        <a class="side-link" href="profile.html"
-          ><span class="side-emoji">👤</span> Student Profile</a
-        ><a class="side-link" href="skills.html"
-          ><span class="side-emoji">📚</span> Skill Learning</a
-        ><a class="side-link active" href="assessment.html"
-          ><span class="side-emoji">🧠</span> Skill Assessment</a
-        ><a class="side-link" href="career.html"
-          ><span class="side-emoji">💼</span> Career Preparation</a
-        ><a class="side-link" href="progress.html"
-          ><span class="side-emoji">📈</span> Progress & Certificate</a
-        >
-        <div class="sidebar-bottom">
-          <a class="side-link" href="../index.html"
-            ><span class="side-emoji">↗</span> Visit Website</a
-          >
-        </div>
-      </aside>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-      <main class="portal-main">
-        <div class="page-heading">
-          <div>
-            <div class="kicker">PRACTICE MODULE</div>
-            <h1>Skill Assessment</h1>
-            <p>
-              Take this quick HTML & web basics quiz to check your knowledge.
-            </p>
-          </div>
-        </div>
-        <!-- Your code  -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 
-        <!-- end your code  -->
-        <div class="portal-footer">
-          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
-        </div>
-      </main>
+  <style>
+    :root {
+      --assessment-primary: #f97316;
+      --assessment-primary-dark: #ea580c;
+      --assessment-light: #fff7ed;
+      --assessment-text: #172033;
+      --assessment-muted: #64748b;
+      --assessment-border: #e8eaf0;
+      --assessment-success: #16a34a;
+      --assessment-danger: #dc2626;
+    }
+
+    .assessment-page {
+      padding-bottom: 30px;
+    }
+
+    .assessment-hero {
+      background: linear-gradient(135deg, #fff7ed, #ffffff);
+      border: 1px solid #ffedd5;
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .assessment-hero h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--assessment-text);
+      margin-bottom: 12px;
+    }
+
+    .assessment-hero p {
+      color: var(--assessment-muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    .hero-icon {
+      width: 90px;
+      height: 90px;
+      background: white;
+      border: 1px solid #ffedd5;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 45px;
+    }
+
+    .assessment-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .assessment-stat {
+      background: #fff;
+      border: 1px solid var(--assessment-border);
+      padding: 20px;
+      border-radius: 14px;
+    }
+
+    .assessment-stat strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--assessment-text);
+      margin-bottom: 7px;
+    }
+
+    .assessment-stat span {
+      color: var(--assessment-muted);
+      font-size: 12px;
+    }
+
+    .section-heading {
+      margin: 35px 0 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--assessment-text);
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      font-size: 13px;
+      color: var(--assessment-muted);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: #fff;
+      border: 1px solid var(--assessment-border);
+      border-radius: 18px;
+      padding: 25px;
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: #fdba74;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .course-icon {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      border-radius: 15px;
+    }
+
+    .course-level {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .course-card h3 {
+      font-size: 20px;
+      color: var(--assessment-text);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .course-card p {
+      font-size: 13px;
+      color: var(--assessment-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .course-meta span {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .course-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--assessment-primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .course-btn:hover {
+      background: var(--assessment-primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .assessment-tag {
+      font-size: 11px;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+
+    .quiz-section,
+    .result-section {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 22px;
+    }
+
+    .quiz-card,
+    .quiz-sidebar-card,
+    .result-card {
+      background: #fff;
+      border: 1px solid var(--assessment-border);
+      border-radius: 18px;
+      padding: 27px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .quiz-header h2 {
+      font-size: 20px;
+      color: var(--assessment-text);
+      font-weight: 800;
+    }
+
+    .quiz-progress {
+      margin-bottom: 30px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--assessment-muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #edf0f5;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+
+    .question-number {
+      color: var(--assessment-primary);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .question-title {
+      color: var(--assessment-text);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .option-item:hover {
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+
+    .option-item.selected {
+      background: #fff7ed;
+      border-color: var(--assessment-primary);
+      color: #c2410c;
+    }
+
+    .option-item input {
+      accent-color: var(--assessment-primary);
+      width: 17px;
+      height: 17px;
+    }
+
+    .option-letter {
+      min-width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .option-item.selected .option-letter {
+      background: #fed7aa;
+    }
+
+    .quiz-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .quiz-btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quiz-btn-primary {
+      background: var(--assessment-primary);
+      color: #fff;
+    }
+
+    .quiz-btn-primary:hover {
+      background: var(--assessment-primary-dark);
+    }
+
+    .quiz-btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .quiz-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .quiz-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quiz-sidebar-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--assessment-text);
+      margin-bottom: 20px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .question-dot {
+      height: 36px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #fff;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .question-dot.answered {
+      background: #dcfce7;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .question-dot.active {
+      background: var(--assessment-primary);
+      border-color: var(--assessment-primary);
+      color: #fff;
+    }
+
+    .quiz-summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 15px;
+      color: var(--assessment-muted);
+    }
+
+    .quiz-summary-item strong {
+      color: var(--assessment-text);
+    }
+
+    .quiz-tip {
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-radius: 14px;
+      padding: 17px;
+      color: #9a3412;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .quiz-tip strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 35px;
+    }
+
+    .result-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff7ed;
+      font-size: 38px;
+      margin: 0 auto 20px;
+    }
+
+    .result-card h2 {
+      font-size: 25px;
+      color: var(--assessment-text);
+      font-weight: 800;
+    }
+
+    .result-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--assessment-primary);
+      margin: 20px 0;
+    }
+
+    .result-message {
+      color: var(--assessment-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .result-stat {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 13px;
+    }
+
+    .result-stat strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: var(--assessment-text);
+    }
+
+    .result-stat span {
+      font-size: 12px;
+      color: var(--assessment-muted);
+    }
+
+    .review-section {
+      margin-top: 35px;
+      text-align: left;
+    }
+
+    .review-section h3 {
+      font-size: 19px;
+      margin-bottom: 20px;
+      color: var(--assessment-text);
+    }
+
+    .review-item {
+      padding: 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin-bottom: 13px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .review-item.correct {
+      border-left: 4px solid #22c55e;
+    }
+
+    .review-item.wrong {
+      border-left: 4px solid #ef4444;
+    }
+
+    .review-item p {
+      margin-top: 8px;
+      color: var(--assessment-muted);
+    }
+
+    .review-item strong {
+      color: var(--assessment-text);
+    }
+
+    .back-btn {
+      background: #f1f5f9;
+      color: #334155;
+      margin-right: 10px;
+    }
+
+    .course-card.attempted {
+      border-color: #bbf7d0;
+    }
+
+    .course-status {
+      display: inline-flex;
+      align-items: center;
+      margin-top: -8px;
+      margin-bottom: 14px;
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: #ecfdf5;
+      color: #15803d;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    body.dark-mode .assessment-hero,
+    body.dark-mode .course-card,
+    body.dark-mode .assessment-stat,
+    body.dark-mode .quiz-card,
+    body.dark-mode .quiz-sidebar-card,
+    body.dark-mode .result-card,
+    body.dark-mode .question-dot,
+    body.dark-mode .quiz-btn-secondary,
+    body.dark-mode .back-btn {
+      background: #1f2937;
+      border-color: #334155;
+    }
+
+    body.dark-mode .assessment-hero,
+    body.dark-mode .quiz-tip,
+    body.dark-mode .result-stat,
+    body.dark-mode .review-item {
+      background: #172033;
+    }
+
+    body.dark-mode .assessment-hero {
+      border-color: #334155;
+    }
+
+    body.dark-mode .assessment-hero h2,
+    body.dark-mode .assessment-stat strong,
+    body.dark-mode .section-heading h2,
+    body.dark-mode .course-card h3,
+    body.dark-mode .quiz-header h2,
+    body.dark-mode .question-title,
+    body.dark-mode .quiz-sidebar-card h3,
+    body.dark-mode .result-card h2,
+    body.dark-mode .result-stat strong,
+    body.dark-mode .review-section h3,
+    body.dark-mode .review-item strong {
+      color: #f8fafc;
+    }
+
+    body.dark-mode .option-item,
+    body.dark-mode .option-letter {
+      background: #172033;
+      border-color: #334155;
+      color: #e5e7eb;
+    }
+
+    body.dark-mode .option-item.selected {
+      background: #431407;
+      border-color: #fb923c;
+      color: #fed7aa;
+    }
+
+    body.dark-mode .option-item.selected .option-letter {
+      background: #7c2d12;
+    }
+
+    body.dark-mode .progress-track,
+    body.dark-mode .quiz-navigation,
+    body.dark-mode .snapshot-item {
+      background: #172033;
+      border-color: #334155;
+    }
+
+    @media (max-width: 1000px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .assessment-hero {
+        padding: 22px;
+      }
+
+      .assessment-hero h2 {
+        font-size: 22px;
+      }
+
+      .assessment-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-card,
+      .quiz-sidebar-card,
+      .result-card {
+        padding: 20px;
+      }
+
+      .question-title {
+        font-size: 19px;
+      }
+
+      .quiz-navigation {
+        flex-direction: column;
+      }
+
+      .quiz-btn {
+        width: 100%;
+      }
+
+      .result-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .result-score {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body class="portal-body">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a class="portal-brand" href="../index.html">Skill<span>Up</span></a>
+      <span class="pill">STUDENT PORTAL</span>
     </div>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/modules.js"></script>
-    <script src="../js/portal.js"></script>
-  </body>
+    <div class="portal-header-right">
+      <a href="../index.html">← Public Website</a>
+
+      <div class="user-chip">
+        <span class="user-circle">👨‍🎓</span>
+        Shivam Kumar
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+
+      <a class="side-link" href="../dashboard.html">
+        <span class="side-emoji">▦</span> Overview
+      </a>
+
+      <div class="side-label">LEARNING MODULES</div>
+
+      <a class="side-link" href="profile.html">
+        <span class="side-emoji">👤</span> Student Profile
+      </a>
+
+      <a class="side-link" href="skills.html">
+        <span class="side-emoji">📚</span> Skill Learning
+      </a>
+
+      <a class="side-link active" href="assessment.html">
+        <span class="side-emoji">🧠</span> Skill Assessment
+      </a>
+
+      <a class="side-link" href="career.html">
+        <span class="side-emoji">💼</span> Career Preparation
+      </a>
+
+      <a class="side-link" href="progress.html">
+        <span class="side-emoji">📈</span> Progress & Certificate
+      </a>
+
+      <div class="sidebar-bottom">
+        <a class="side-link" href="../index.html">
+          <span class="side-emoji">↗</span> Visit Website
+        </a>
+      </div>
+    </aside>
+
+    <main class="portal-main assessment-page">
+
+      <div class="page-heading">
+        <div>
+          <div class="kicker">PRACTICE MODULE</div>
+          <h1>Skill Assessment</h1>
+          <p>Test your knowledge, evaluate your skills and track your learning.</p>
+        </div>
+      </div>
+
+      <!-- Hero -->
+
+      <section class="assessment-hero">
+        <div>
+          <h2>Test Your Skills. Track Your Growth. 🚀</h2>
+
+          <p>
+            Choose your course and take an interactive skill assessment.
+            Evaluate your knowledge, identify learning gaps and improve
+            your technical skills through practice.
+          </p>
+
+          <div class="assessment-stats">
+            <div class="assessment-stat">
+            <strong id="availableCourseCount">05</strong>
+              <span>Available Courses</span>
+            </div>
+
+            <div class="assessment-stat">
+            <strong id="questionCourseCount">10</strong>
+              <span>Questions Per Course</span>
+            </div>
+
+            <div class="assessment-stat">
+              <strong id="latestAssessmentScore">—</strong>
+              <span>Latest Score</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-icon">🧠</div>
+      </section>
+
+      <!-- Course Selection -->
+
+      <section id="courseSection">
+
+        <div class="section-heading">
+          <h2>Choose Your Assessment</h2>
+          <p>Select a course below to start your skill assessment.</p>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+
+      </section>
+
+      <!-- Quiz -->
+
+      <section class="quiz-section" id="quizSection">
+
+        <div class="quiz-layout">
+
+          <div class="quiz-card">
+
+            <div class="quiz-header">
+              <h2 id="quizCourseTitle">Course Assessment</h2>
+              <span class="assessment-tag">10 MCQs</span>
+            </div>
+
+            <div class="quiz-progress">
+              <div class="progress-labels">
+                <span id="progressText">Question 1 of 10</span>
+                <span id="answeredText">0 Answered</span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="quiz-navigation">
+
+              <button class="quiz-btn quiz-btn-secondary" id="prevBtn">
+                ← Previous
+              </button>
+
+              <button class="quiz-btn quiz-btn-primary" id="nextBtn">
+                Next Question →
+              </button>
+
+              <button
+                class="quiz-btn quiz-btn-primary"
+                id="submitBtn"
+                style="display:none"
+              >
+                Submit Assessment ✓
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="quiz-sidebar">
+
+            <div class="quiz-sidebar-card">
+              <h3>Question Navigator</h3>
+
+              <div class="question-grid" id="questionGrid"></div>
+
+              <p style="font-size:11px;color:#64748b;margin-top:15px">
+                🟠 Current &nbsp; 🟢 Answered &nbsp; ⚪ Unanswered
+              </p>
+            </div>
+
+            <div class="quiz-sidebar-card">
+              <h3>Assessment Summary</h3>
+
+              <div class="quiz-summary-item">
+                <span>Total Questions</span>
+                <strong>10</strong>
+              </div>
+
+              <div class="quiz-summary-item">
+                <span>Answered</span>
+                <strong id="sidebarAnswered">0 / 10</strong>
+              </div>
+
+              <div class="quiz-summary-item">
+                <span>Remaining</span>
+                <strong id="sidebarRemaining">10</strong>
+              </div>
+            </div>
+
+            <div class="quiz-tip">
+              <strong>💡 Assessment Tip</strong>
+              Read every question carefully. You can revisit any question
+              using the navigator before submitting.
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Result -->
+
+      <section class="result-section" id="resultSection">
+
+        <div class="result-card">
+
+          <div class="result-icon" id="resultIcon">🏆</div>
+
+          <h2 id="resultTitle">Assessment Completed!</h2>
+
+          <div class="result-score" id="resultScore">0 / 10</div>
+
+          <p class="result-message" id="resultMessage"></p>
+
+          <div class="result-stats">
+
+            <div class="result-stat">
+              <strong id="correctCount">0</strong>
+              <span>Correct Answers</span>
+            </div>
+
+            <div class="result-stat">
+              <strong id="wrongCount">0</strong>
+              <span>Incorrect Answers</span>
+            </div>
+
+            <div class="result-stat">
+              <strong id="percentage">0%</strong>
+              <span>Percentage</span>
+            </div>
+
+          </div>
+
+          <button class="quiz-btn back-btn" id="backCoursesBtn">
+            ← All Courses
+          </button>
+
+          <button class="quiz-btn quiz-btn-primary" id="retakeBtn">
+            Retake Assessment ↻
+          </button>
+
+          <div class="review-section">
+            <h3>Answer Review</h3>
+            <div id="reviewContainer"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <div class="portal-footer">
+        SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const courses = [
+      {
+        id: "html",
+        title: "HTML & CSS",
+        description: "Learn web structure, semantic HTML, styling and responsive design fundamentals.",
+        icon: "🎨",
+        color: "#fff1e6",
+        level: "Beginner",
+        questions: [
+          {
+            q: "What does HTML stand for?",
+            o: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+            a: 0,
+            e: "HTML stands for Hyper Text Markup Language."
+          },
+          {
+            q: "Which tag creates a hyperlink?",
+            o: ["<link>", "<a>", "<href>", "<url>"],
+            a: 1,
+            e: "The anchor tag <a> creates hyperlinks using the href attribute."
+          },
+          {
+            q: "Which tag displays an image?",
+            o: ["<image>", "<picture>", "<img>", "<src>"],
+            a: 2,
+            e: "The <img> tag embeds images into web pages."
+          },
+          {
+            q: "Which CSS property changes text color?",
+            o: ["font-color", "text-color", "color", "foreground"],
+            a: 2,
+            e: "The CSS color property changes text color."
+          },
+          {
+            q: "Which HTML tag creates an unordered list?",
+            o: ["<ol>", "<ul>", "<li>", "<list>"],
+            a: 1,
+            e: "The <ul> tag creates an unordered list."
+          },
+          {
+            q: "Which CSS property controls text size?",
+            o: ["text-size", "font-size", "font-style", "text-weight"],
+            a: 1,
+            e: "font-size controls the size of text."
+          },
+          {
+            q: "Which HTML tag is used for the largest heading?",
+            o: ["<heading>", "<h6>", "<h1>", "<head>"],
+            a: 2,
+            e: "The h1 element represents the highest-level heading."
+          },
+          {
+            q: "Which CSS layout system is mainly one-dimensional?",
+            o: ["Grid", "Flexbox", "Float", "Table"],
+            a: 1,
+            e: "Flexbox is designed primarily for one-dimensional layouts."
+          },
+          {
+            q: "Which attribute provides alternative text for an image?",
+            o: ["title", "alt", "description", "text"],
+            a: 1,
+            e: "The alt attribute provides alternative text for images."
+          },
+          {
+            q: "Which HTML element creates a form?",
+            o: ["<input>", "<form>", "<fieldset>", "<label>"],
+            a: 1,
+            e: "The form element groups inputs for user data submission."
+          }
+        ]
+      },
+
+      {
+        id: "javascript",
+        title: "JavaScript",
+        description: "Test your programming fundamentals, functions, DOM manipulation and logic.",
+        icon: "⚡",
+        color: "#fef9c3",
+        level: "Beginner",
+        questions: [
+          {
+            q: "Which keyword declares a block-scoped variable?",
+            o: ["var", "let", "define", "dim"],
+            a: 1,
+            e: "let declares a block-scoped variable."
+          },
+          {
+            q: "Which symbol is used for strict equality?",
+            o: ["==", "=", "===", "!="],
+            a: 2,
+            e: "=== compares values without performing type coercion."
+          },
+          {
+            q: "Which method prints output to the browser console?",
+            o: ["print()", "console.log()", "document.write()", "output()"],
+            a: 1,
+            e: "console.log() writes messages to the developer console."
+          },
+          {
+            q: "Which keyword declares a function?",
+            o: ["method", "func", "function", "define"],
+            a: 2,
+            e: "The function keyword declares a standard JavaScript function."
+          },
+          {
+            q: "Which method selects an element by its ID?",
+            o: ["getElementById()", "getByClass()", "queryById()", "selectId()"],
+            a: 0,
+            e: "document.getElementById() selects an element by its ID."
+          },
+          {
+            q: "Which event occurs when a user clicks an element?",
+            o: ["hover", "change", "click", "submit"],
+            a: 2,
+            e: "The click event occurs when an element is clicked."
+          },
+          {
+            q: "What is the result of 2 + '2' in JavaScript?",
+            o: ["4", "22", "NaN", "undefined"],
+            a: 1,
+            e: "When a number is added to a string, JavaScript converts the number to a string."
+          },
+          {
+            q: "Which array method adds an item to the end?",
+            o: ["shift()", "pop()", "push()", "unshift()"],
+            a: 2,
+            e: "push() adds an item to the end of an array."
+          },
+          {
+            q: "Which keyword handles errors in a try block?",
+            o: ["error", "catch", "handle", "finally"],
+            a: 1,
+            e: "The catch block handles exceptions thrown inside try."
+          },
+          {
+            q: "What does DOM stand for?",
+            o: ["Document Object Model", "Data Object Method", "Digital Output Model", "Document Oriented Module"],
+            a: 0,
+            e: "DOM stands for Document Object Model."
+          }
+        ]
+      },
+
+      {
+        id: "php",
+        title: "PHP",
+        description: "Evaluate your understanding of server-side programming, variables and functions.",
+        icon: "🐘",
+        color: "#ede9fe",
+        level: "Beginner",
+        questions: [
+          {
+            q: "What does PHP stand for?",
+            o: ["Personal Home Page", "PHP: Hypertext Preprocessor", "Private Hosting Protocol", "Program Hypertext Page"],
+            a: 1,
+            e: "PHP is a recursive acronym for PHP: Hypertext Preprocessor."
+          },
+          {
+            q: "Which symbol starts a PHP variable?",
+            o: ["#", "@", "$", "&"],
+            a: 2,
+            e: "PHP variables begin with the dollar sign."
+          },
+          {
+            q: "Which tag opens PHP code?",
+            o: ["<php>", "<?php", "<script php>", "<?"],
+            a: 1,
+            e: "<?php is the standard PHP opening tag."
+          },
+          {
+            q: "Which function outputs text in PHP?",
+            o: ["printText()", "echo", "console.log()", "display()"],
+            a: 1,
+            e: "echo outputs one or more strings."
+          },
+          {
+            q: "Which operator concatenates strings in PHP?",
+            o: ["+", ".", "&", ","],
+            a: 1,
+            e: "The dot operator concatenates strings in PHP."
+          },
+          {
+            q: "Which superglobal collects form data sent using POST?",
+            o: ["$_GET", "$_POST", "$_FORM", "$_INPUT"],
+            a: 1,
+            e: "$_POST contains data submitted using the HTTP POST method."
+          },
+          {
+            q: "Which keyword declares a function in PHP?",
+            o: ["func", "method", "function", "define"],
+            a: 2,
+            e: "The function keyword declares a function."
+          },
+          {
+            q: "Which statement is used for conditional execution?",
+            o: ["if", "repeat", "check", "when"],
+            a: 0,
+            e: "The if statement executes code based on a condition."
+          },
+          {
+            q: "Which function counts elements in an array?",
+            o: ["size()", "count()", "length()", "total()"],
+            a: 1,
+            e: "count() returns the number of elements in an array."
+          },
+          {
+            q: "Which PHP function starts a session?",
+            o: ["start_session()", "session_begin()", "session_start()", "begin_session()"],
+            a: 2,
+            e: "session_start() starts or resumes a session."
+          }
+        ]
+      },
+
+      {
+        id: "mysql",
+        title: "MySQL Database",
+        description: "Practice SQL queries, database concepts, tables, keys and data management.",
+        icon: "🗄️",
+        color: "#dbeafe",
+        level: "Beginner",
+        questions: [
+          {
+            q: "What does SQL stand for?",
+            o: ["Structured Query Language", "Standard Question Language", "System Query Logic", "Sequential Query Language"],
+            a: 0,
+            e: "SQL stands for Structured Query Language."
+          },
+          {
+            q: "Which command retrieves records from a table?",
+            o: ["GET", "SELECT", "FETCH TABLE", "SHOW ROW"],
+            a: 1,
+            e: "SELECT retrieves data from database tables."
+          },
+          {
+            q: "Which command inserts a new record?",
+            o: ["ADD", "CREATE ROW", "INSERT INTO", "APPEND"],
+            a: 2,
+            e: "INSERT INTO adds new records to a table."
+          },
+          {
+            q: "Which clause filters records?",
+            o: ["ORDER BY", "WHERE", "GROUP BY", "FROM"],
+            a: 1,
+            e: "WHERE specifies conditions for selecting or modifying records."
+          },
+          {
+            q: "What is a primary key?",
+            o: ["A duplicate column", "A unique identifier for a record", "A table name", "A database password"],
+            a: 1,
+            e: "A primary key uniquely identifies each record in a table."
+          },
+          {
+            q: "Which command updates existing records?",
+            o: ["CHANGE", "MODIFY ROW", "UPDATE", "ALTER DATA"],
+            a: 2,
+            e: "UPDATE modifies existing records in a table."
+          },
+          {
+            q: "Which command removes records from a table?",
+            o: ["DELETE", "REMOVE TABLE", "DROP ROW", "CLEAR"],
+            a: 0,
+            e: "DELETE removes records from a table."
+          },
+          {
+            q: "Which function counts rows?",
+            o: ["SUM()", "COUNT()", "TOTAL()", "ROWS()"],
+            a: 1,
+            e: "COUNT() returns the number of records matching a query."
+          },
+          {
+            q: "Which clause sorts query results?",
+            o: ["SORT", "ORDER BY", "ARRANGE", "GROUP"],
+            a: 1,
+            e: "ORDER BY sorts query results."
+          },
+          {
+            q: "What does a foreign key represent?",
+            o: ["A password", "A database name", "A relationship to a key in another or the same table", "A duplicate record"],
+            a: 2,
+            e: "A foreign key establishes a relationship between records in tables."
+          }
+        ]
+      },
+
+      {
+        id: "fullstack",
+        title: "Full Stack Web Development",
+        description: "Test frontend, backend, APIs, databases and full stack application fundamentals.",
+        icon: "🚀",
+        color: "#dcfce7",
+        level: "Intermediate",
+        questions: [
+          {
+            q: "Which technology is primarily used to structure web pages?",
+            o: ["CSS", "HTML", "PHP", "MySQL"],
+            a: 1,
+            e: "HTML defines the structure and content of web pages."
+          },
+          {
+            q: "Which technology styles web pages?",
+            o: ["SQL", "PHP", "CSS", "JSON"],
+            a: 2,
+            e: "CSS controls the presentation and visual styling of web pages."
+          },
+          {
+            q: "What is the primary role of JavaScript in web development?",
+            o: ["Store database records", "Add interactivity", "Compile HTML", "Create database tables"],
+            a: 1,
+            e: "JavaScript adds interactivity and dynamic behavior to web pages."
+          },
+          {
+            q: "What does API stand for?",
+            o: ["Application Programming Interface", "Automated Program Internet", "Application Process Integration", "Advanced Programming Instruction"],
+            a: 0,
+            e: "API stands for Application Programming Interface."
+          },
+          {
+            q: "Which HTTP method is commonly used to retrieve data?",
+            o: ["POST", "DELETE", "GET", "PATCH"],
+            a: 2,
+            e: "GET is commonly used to retrieve resources from a server."
+          },
+          {
+            q: "What is the purpose of a backend?",
+            o: ["Only design buttons", "Handle server-side logic and data", "Only display images", "Style page layouts"],
+            a: 1,
+            e: "The backend handles server-side processing, business logic and data operations."
+          },
+          {
+            q: "Which technology can store structured relational data?",
+            o: ["CSS", "HTML", "MySQL", "JavaScript"],
+            a: 2,
+            e: "MySQL is a relational database management system."
+          },
+          {
+            q: "What does responsive design mean?",
+            o: ["Website loads only on desktop", "Layout adapts to different screen sizes", "Website has only one page", "Database updates automatically"],
+            a: 1,
+            e: "Responsive design adapts page layouts to different screen sizes and devices."
+          },
+          {
+            q: "What is JSON commonly used for in web APIs?",
+            o: ["Styling web pages", "Transferring structured data", "Creating images", "Compiling PHP"],
+            a: 1,
+            e: "JSON is a lightweight data format commonly used to exchange structured data."
+          },
+          {
+            q: "Which HTTP status code generally indicates a successful request?",
+            o: ["404", "500", "200", "403"],
+            a: 2,
+            e: "HTTP 200 indicates that a request was successfully processed."
+          }
+        ]
+      }
+    ];
+
+    let currentCourse = null;
+    let currentQuestion = 0;
+    let userAnswers = [];
+
+    const courseSection = document.getElementById("courseSection");
+    const courseGrid = document.getElementById("courseGrid");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+    const questionContainer = document.getElementById("questionContainer");
+    const questionGrid = document.getElementById("questionGrid");
+
+    function getAssessmentHistory() {
+      try {
+        const history = JSON.parse(
+          localStorage.getItem("assessmentResults") || "[]"
+        );
+        return Array.isArray(history) ? history : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getLatestAssessment() {
+      const history = getAssessmentHistory();
+      return history.length ? history[0] : null;
+    }
+
+    function saveAssessmentResult(result) {
+      const history = getAssessmentHistory();
+      history.unshift(result);
+      localStorage.setItem(
+        "assessmentResults",
+        JSON.stringify(history.slice(0, 20))
+      );
+      localStorage.setItem(
+        "lastAssessment",
+        JSON.stringify({
+          score: result.correct,
+          total: result.total,
+          percentage: result.percentage,
+          level: result.level,
+          courseId: result.courseId,
+          courseTitle: result.courseTitle
+        })
+      );
+
+      if (window.PortalStore) {
+        const profile = PortalStore.get("studentProfile", {});
+        const completion = {
+          type: "assessment",
+          courseId: result.courseId,
+          courseName: result.courseTitle,
+          title: `${result.courseTitle} Assessment`,
+          score: result.percentage,
+          source:
+            result.percentage >= 80
+              ? "Assessment completed with 80% or higher"
+              : "Assessment completed",
+        };
+        const shouldCertificate =
+          result.percentage >= 80 ||
+          PortalStore.getCompletedSkills().includes(result.courseId);
+        if (shouldCertificate) PortalStore.generateCertificate(completion);
+      }
+
+      const latestScore = document.getElementById("latestAssessmentScore");
+      if (latestScore) latestScore.textContent = `${result.percentage}%`;
+    }
+
+    // Render courses
+
+    function renderCourses() {
+      const history = getAssessmentHistory();
+      document.getElementById("availableCourseCount").textContent =
+        String(courses.length).padStart(2, "0");
+      document.getElementById("questionCourseCount").textContent =
+        String(courses[0]?.questions.length || 10);
+
+      const latest = getLatestAssessment();
+      if (latest) {
+        document.getElementById("latestAssessmentScore").textContent =
+          `${latest.percentage}%`;
+      }
+
+      courseGrid.innerHTML = courses.map(course => {
+        const attempt = history.find(item => item.courseId === course.id);
+        return `
+        <article class="course-card ${attempt ? "attempted" : ""}">
+
+          <div class="course-card-top">
+            <div class="course-icon" style="background:${course.color}">
+              ${course.icon}
+            </div>
+
+            <span class="course-level">${course.level}</span>
+          </div>
+
+          <h3>${course.title}</h3>
+
+          <p>${course.description}</p>
+
+          ${attempt ? `
+            <div class="course-status">
+              ✓ Latest attempt: ${attempt.percentage}% · ${escapeHTML(attempt.level)}
+            </div>
+          ` : ""}
+
+          <div class="course-meta">
+            <span>📝 ${course.questions.length} Questions</span>
+            <span>⏱ ${course.questions.length} Minutes Suggested</span>
+            <span>🎯 ${course.questions.length * 10} Marks</span>
+          </div>
+
+          <button class="course-btn" data-course="${course.id}">
+            ${attempt ? "Retake Assessment" : "Start Assessment"} →
+          </button>
+
+        </article>`;
+      }).join("");
+
+      courseGrid.querySelectorAll(".course-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          startAssessment(button.dataset.course);
+        });
+      });
+    }
+
+    // Start quiz
+
+    function startAssessment(courseId) {
+      currentCourse = courses.find(course => course.id === courseId);
+      currentQuestion = 0;
+      userAnswers = new Array(currentCourse.questions.length).fill(null);
+
+      courseSection.style.display = "none";
+      resultSection.style.display = "none";
+      quizSection.style.display = "block";
+
+      document.getElementById("quizCourseTitle").textContent =
+        currentCourse.title + " Assessment";
+
+      renderQuestion();
+      renderNavigator();
+
+      quizSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Render question
+
+    function renderQuestion() {
+      const question = currentCourse.questions[currentQuestion];
+
+      questionContainer.innerHTML = `
+        <div class="question-number">
+          QUESTION ${String(currentQuestion + 1).padStart(2, "0")}
+        </div>
+
+        <h2 class="question-title">${question.q}</h2>
+
+        <div class="options-list">
+
+          ${question.o.map((option, index) => `
+            <label class="option-item ${
+              userAnswers[currentQuestion] === index ? "selected" : ""
+            }">
+
+              <input
+                type="radio"
+                name="answer"
+                value="${index}"
+                ${userAnswers[currentQuestion] === index ? "checked" : ""}
+              >
+
+              <span class="option-letter">
+                ${String.fromCharCode(65 + index)}
+              </span>
+
+              <span>${escapeHTML(option)}</span>
+
+            </label>
+          `).join("")}
+
+        </div>
+      `;
+
+      questionContainer.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener("change", event => {
+          userAnswers[currentQuestion] = Number(event.target.value);
+          renderQuestion();
+          renderNavigator();
+          updateSummary();
+        });
+      });
+
+      document.getElementById("progressText").textContent =
+        `Question ${currentQuestion + 1} of ${currentCourse.questions.length}`;
+
+      document.getElementById("progressFill").style.width =
+        `${((currentQuestion + 1) / currentCourse.questions.length) * 100}%`;
+
+      document.getElementById("prevBtn").disabled = currentQuestion === 0;
+
+      document.getElementById("nextBtn").style.display =
+        currentQuestion === currentCourse.questions.length - 1
+          ? "none"
+          : "inline-block";
+
+      document.getElementById("submitBtn").style.display =
+        currentQuestion === currentCourse.questions.length - 1
+          ? "inline-block"
+          : "none";
+
+      updateSummary();
+    }
+
+    // Navigator
+
+    function renderNavigator() {
+      questionGrid.innerHTML = currentCourse.questions.map((_, index) => `
+        <button
+          type="button"
+          class="question-dot ${
+            userAnswers[index] !== null ? "answered" : ""
+          } ${index === currentQuestion ? "active" : ""}"
+          data-index="${index}"
+        >
+          ${index + 1}
+        </button>
+      `).join("");
+
+      questionGrid.querySelectorAll(".question-dot").forEach(button => {
+        button.addEventListener("click", () => {
+          currentQuestion = Number(button.dataset.index);
+          renderQuestion();
+          renderNavigator();
+        });
+      });
+    }
+
+    // Summary
+
+    function updateSummary() {
+      const answered = userAnswers.filter(answer => answer !== null).length;
+      const remaining = userAnswers.length - answered;
+
+      document.getElementById("answeredText").textContent =
+        `${answered} Answered`;
+
+      document.getElementById("sidebarAnswered").textContent =
+        `${answered} / ${userAnswers.length}`;
+
+      document.getElementById("sidebarRemaining").textContent = remaining;
+    }
+
+    // Navigation buttons
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentQuestion < currentCourse.questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    // Submit
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const unanswered = userAnswers.filter(answer => answer === null).length;
+
+      if (unanswered > 0) {
+        const confirmSubmit = confirm(
+          `You have ${unanswered} unanswered questions. Submit assessment anyway?`
+        );
+
+        if (!confirmSubmit) return;
+      }
+
+      showResults();
+    });
+
+    // Results
+
+    function showResults() {
+      quizSection.style.display = "none";
+      resultSection.style.display = "block";
+
+      let correct = 0;
+
+      currentCourse.questions.forEach((question, index) => {
+        if (userAnswers[index] === question.a) {
+          correct++;
+        }
+      });
+
+      const wrong = currentCourse.questions.length - correct;
+      const percentage = Math.round(
+        (correct / currentCourse.questions.length) * 100
+      );
+
+      document.getElementById("resultScore").textContent =
+        `${correct} / ${currentCourse.questions.length}`;
+
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("wrongCount").textContent = wrong;
+      document.getElementById("percentage").textContent = `${percentage}%`;
+
+      if (percentage >= 80) {
+        document.getElementById("resultIcon").textContent = "🏆";
+        document.getElementById("resultTitle").textContent = "Excellent Performance!";
+        document.getElementById("resultMessage").textContent =
+          "Excellent work! You have a strong understanding of this course.";
+        var resultLevel = "Advanced";
+      } else if (percentage >= 50) {
+        document.getElementById("resultIcon").textContent = "👏";
+        document.getElementById("resultTitle").textContent = "Good Job!";
+        document.getElementById("resultMessage").textContent =
+          "Good effort! Review your incorrect answers and keep practicing.";
+        var resultLevel = "Intermediate";
+      } else {
+        document.getElementById("resultIcon").textContent = "📚";
+        document.getElementById("resultTitle").textContent = "Keep Improving!";
+        document.getElementById("resultMessage").textContent =
+          "Keep learning and practicing. Review the explanations below to improve.";
+        var resultLevel = "Beginner";
+      }
+
+      saveAssessmentResult({
+        courseId: currentCourse.id,
+        courseTitle: currentCourse.title,
+        correct,
+        wrong,
+        total: currentCourse.questions.length,
+        percentage,
+        level: resultLevel,
+        date: new Date().toISOString()
+      });
+
+      document.getElementById("reviewContainer").innerHTML =
+        currentCourse.questions.map((question, index) => {
+          const isCorrect = userAnswers[index] === question.a;
+
+          return `
+            <div class="review-item ${isCorrect ? "correct" : "wrong"}">
+
+              <strong>
+                ${index + 1}. ${escapeHTML(question.q)}
+              </strong>
+
+              <p>
+                Your Answer:
+                ${
+                  userAnswers[index] === null
+                    ? "Not Answered"
+                    : escapeHTML(question.o[userAnswers[index]])
+                }
+              </p>
+
+              <p>
+                Correct Answer:
+                ${escapeHTML(question.o[question.a])}
+              </p>
+
+              <p>
+                Explanation:
+                ${escapeHTML(question.e)}
+              </p>
+
+            </div>
+          `;
+        }).join("");
+
+      resultSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Retake assessment
+
+    document.getElementById("retakeBtn").addEventListener("click", () => {
+      startAssessment(currentCourse.id);
+    });
+
+    // Back to courses
+
+    document.getElementById("backCoursesBtn").addEventListener("click", () => {
+      resultSection.style.display = "none";
+      quizSection.style.display = "none";
+      courseSection.style.display = "block";
+      renderCourses();
+
+      courseSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // HTML escape helper
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    // Initialize
+
+    renderCourses();
+  </script>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/modules.js"></script>
+  <script src="../js/portal.js"></script>
+
+</body>
 </html>

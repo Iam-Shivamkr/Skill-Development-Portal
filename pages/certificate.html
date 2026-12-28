@@ -14,6 +14,75 @@
     <link rel="stylesheet" href="../css/global.css" />
     <link rel="stylesheet" href="../css/dashboard.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      .certificate-page { display: grid; gap: 16px; }
+      .certificate-toolbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: white; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+      }
+      .certificate-status { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; }
+      .certificate-status-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #ecfdf5; }
+      .certificate-status strong { display: block; color: var(--text); font-size: 11px; }
+      .certificate-status span { font-size: 9px; }
+      .certificate-sheet-wrap {
+        width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px;
+        background: #eef2f7; padding: 24px;
+      }
+      .certificate-sheet {
+        width: 900px; min-height: 620px; margin: auto; position: relative; overflow: hidden;
+        background: #fffdf8; border: 14px solid #172033; outline: 3px solid #f97316;
+        outline-offset: -26px; padding: 72px 88px 55px; text-align: center; color: #172033;
+        box-shadow: 0 18px 45px rgba(15,23,42,.12);
+      }
+      .certificate-sheet::before, .certificate-sheet::after {
+        content: ""; position: absolute; width: 180px; height: 180px; border: 1px solid #fed7aa; border-radius: 50%;
+      }
+      .certificate-sheet::before { left: -95px; top: -95px; }
+      .certificate-sheet::after { right: -95px; bottom: -95px; }
+      .certificate-brand { color: #f97316; font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+      .certificate-brand span { color: #172033; }
+      .certificate-kicker { margin-top: 46px; color: #64748b; font-size: 10px; font-weight: 800; letter-spacing: 3px; }
+      .certificate-sheet h2 { margin: 13px 0 8px; color: #172033; font-family: Georgia, serif; font-size: 42px; letter-spacing: 0; }
+      .certificate-name { min-height: 55px; margin: 28px 0 10px; color: #ea580c; font-family: Georgia, serif; font-size: 34px; font-weight: 700; border-bottom: 1px solid #fed7aa; }
+      .certificate-copy { max-width: 590px; margin: 18px auto 0; color: #64748b; font-size: 13px; line-height: 1.8; }
+      .certificate-course { color: #172033; font-size: 20px; font-weight: 800; }
+      .certificate-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 30px; margin-top: 48px; }
+      .certificate-signature { border-top: 1px solid #94a3b8; padding-top: 8px; color: #64748b; font-size: 9px; }
+      .certificate-seal { width: 74px; height: 74px; display: grid; place-items: center; margin: auto; border: 3px double #f97316; border-radius: 50%; color: #ea580c; font-size: 23px; background: #fff7ed; }
+      .certificate-id { margin-top: 18px; color: #94a3b8; font-size: 8px; letter-spacing: 1px; }
+      .certificate-list {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+        margin-bottom: 2px;
+      }
+      .certificate-option {
+        min-height: 72px; display: flex; align-items: center; gap: 10px;
+        border: 1px solid var(--line); border-radius: 12px; background: white;
+        padding: 11px; text-align: left;
+      }
+      .certificate-option.active { border-color: #fdba74; background: #fffaf5; }
+      .certificate-option-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #fff7ed; }
+      .certificate-option div { min-width: 0; }
+      .certificate-option strong, .certificate-option span { display: block; }
+      .certificate-option strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+      .certificate-option span { color: var(--muted); font-size: 9px; margin-top: 4px; }
+      body.dark-mode .certificate-option { background: #1f2937; border-color: #334155; }
+      body.dark-mode .certificate-option.active { background: #172033; border-color: #fb923c; }
+      body.dark-mode .certificate-toolbar { background: #1f2937; border-color: #334155; }
+      body.dark-mode .certificate-status strong { color: #e5e7eb; }
+      @media (max-width: 760px) {
+        .certificate-sheet-wrap { padding: 10px; }
+        .certificate-sheet { transform-origin: top left; }
+        .certificate-toolbar { align-items: flex-start; }
+        .certificate-list { grid-template-columns: 1fr; }
+      }
+      @media print {
+        @page { size: landscape; margin: 0; }
+        body * { visibility: hidden !important; }
+        .certificate-sheet, .certificate-sheet * { visibility: visible !important; }
+        .certificate-sheet { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; min-height: 0; margin: 0; box-shadow: none; transform: none !important; }
+        .certificate-sheet-wrap { overflow: visible; border: 0; padding: 0; background: white; }
+      }
+    </style>
   </head>
   <body class="portal-body">
     <header class="portal-header">
@@ -61,9 +130,39 @@
               This is a sample frontend certificate preview for demonstration.
             </p>
           </div>
-          <button class="btn btn-primary">Print / Save as PDF ↗</button>
+          <button class="btn btn-primary" id="certificatePrint">Print / Save as PDF ↗</button>
         </div>
-        <!-- Your code  -->
+        <div class="certificate-page">
+          <section class="certificate-toolbar">
+            <div class="certificate-status">
+              <span class="certificate-status-icon" id="certificateStatusIcon">🎓</span>
+              <div><strong id="certificateStatusTitle">Certificate Preview</strong><span id="certificateStatusText">Your learning details are shown below</span></div>
+            </div>
+            <a class="btn btn-ghost" href="progress.html">← View Progress</a>
+          </section>
+
+          <section class="certificate-list" id="certificateList" aria-label="Available certificates"></section>
+
+          <section class="certificate-sheet-wrap">
+            <article class="certificate-sheet" id="certificateSheet">
+              <div class="certificate-brand">Skill<span>Up</span></div>
+              <div class="certificate-kicker">CERTIFICATE OF COMPLETION</div>
+              <h2>Learning Achievement</h2>
+              <div class="certificate-name" id="certificateName">Shivam Kumar</div>
+              <p class="certificate-copy">
+                is hereby recognized for successfully completing the
+                <span class="certificate-course" id="certificateCourse">Frontend Development Learning Path</span>
+                and demonstrating commitment to continued learning.
+              </p>
+              <div class="certificate-footer">
+                <div class="certificate-signature">Team Eklavya<br><strong>SkillUp Portal</strong></div>
+                <div class="certificate-seal">✓</div>
+                <div class="certificate-signature"><span id="certificateDate">28 December 2026</span><br><strong>Date of Issue</strong></div>
+              </div>
+              <div class="certificate-id" id="certificateId">SKILLUP · CERTIFICATE ID: SU-2026-000000</div>
+            </article>
+          </section>
+        </div>
 
         <!-- end your code  -->
         <p class="notice" style="margin-top: 15px">
@@ -77,5 +176,115 @@
     <script src="../js/storage.js"></script>
     <script src="../js/modules.js"></script>
     <script src="../js/portal.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const profile = PortalStore.get("studentProfile", {});
+        let certificates = PortalStore.get("certificates", []);
+        const latest = PortalStore.get("lastAssessment", null);
+        const name = profile?.name?.trim() || "Shivam Kumar";
+        let activeCertificate = certificates[0] || null;
+
+        if (!activeCertificate && latest) {
+          const percentage = latest.percentage !== undefined
+            ? Number(latest.percentage)
+            : latest.score !== undefined
+              ? Math.round((latest.score / (latest.total || 5)) * 100)
+              : 0;
+          if (percentage >= 80) {
+            activeCertificate = PortalStore.generateCertificate({
+              type: "assessment",
+              courseId: latest.courseId || "assessment",
+              courseName: latest.courseTitle || "Skill Assessment",
+              title: `${latest.courseTitle || "Skill"} Assessment`,
+              score: percentage,
+              source: "Assessment completed with 80% or higher",
+            });
+            certificates = PortalStore.get("certificates", []);
+          }
+        }
+
+        const list = document.getElementById("certificateList");
+        const renderCertificateList = () => {
+          if (!certificates.length) {
+            list.innerHTML =
+              '<div class="notice" style="grid-column:1/-1">No certificate generated yet. Complete a skill or score 80% or more in an assessment.</div>';
+            return;
+          }
+          list.innerHTML = certificates.map((item, index) => `
+            <button type="button" class="certificate-option ${activeCertificate?.id === item.id ? "active" : ""}" data-certificate-index="${index}">
+              <span class="certificate-option-icon">${item.type === "skill" ? "📚" : "🏆"}</span>
+              <div>
+                <strong>${escapeHTML(item.courseName)}</strong>
+                <span>${escapeHTML(item.score)}% · ${escapeHTML(item.source)}</span>
+              </div>
+            </button>
+          `).join("");
+          list.querySelectorAll("[data-certificate-index]").forEach((button) => {
+            button.addEventListener("click", () => {
+              activeCertificate = certificates[Number(button.dataset.certificateIndex)];
+              renderCertificateList();
+              renderCertificate();
+            });
+          });
+        };
+
+        const renderCertificate = () => {
+          const fallbackCourse = profile?.course?.trim() || "Frontend Development Learning Path";
+          const issued = activeCertificate
+            ? new Date(activeCertificate.issuedAt)
+            : new Date();
+          const course = activeCertificate?.courseName || fallbackCourse;
+          const recipient = activeCertificate?.recipient || name;
+          const certificateId = activeCertificate?.id ||
+            `SU-${issued.getFullYear()}-${String(issued.getTime()).slice(-7)}`;
+
+          document.getElementById("certificateName").textContent = recipient;
+          document.getElementById("certificateCourse").textContent = course;
+          document.getElementById("certificateDate").textContent =
+            issued.toLocaleDateString(undefined, {
+              day: "2-digit",
+              month: "long",
+              year: "numeric"
+            });
+          document.getElementById("certificateId").textContent =
+            `SKILLUP · CERTIFICATE ID: ${certificateId}`;
+
+          if (activeCertificate) {
+            document.getElementById("certificateStatusIcon").textContent = "✓";
+            document.getElementById("certificateStatusTitle").textContent = "Certificate Available";
+            document.getElementById("certificateStatusText").textContent =
+              `${activeCertificate.source} · ${activeCertificate.score}%`;
+          } else {
+            document.getElementById("certificateStatusIcon").textContent = "📘";
+            document.getElementById("certificateStatusTitle").textContent = "Certificate Preview";
+            document.getElementById("certificateStatusText").textContent =
+              "Complete a skill or score 80%+ to generate a certificate";
+          }
+        };
+
+        document.getElementById("certificatePrint").addEventListener("click", () => {
+          if (!activeCertificate) {
+            alert("Complete a skill or pass an assessment with 80% or more to generate a certificate.");
+            return;
+          }
+          window.print();
+        });
+
+        const sheet = document.getElementById("certificateSheet");
+        const fitCertificate = () => {
+          sheet.style.transform = "";
+          if (window.innerWidth < 760) {
+            const wrap = sheet.parentElement;
+            const scale = Math.max(0.42, (wrap.clientWidth - 20) / 900);
+            sheet.style.transform = `scale(${scale})`;
+            sheet.style.marginBottom = `${620 * scale - 620}px`;
+          }
+        };
+        renderCertificateList();
+        renderCertificate();
+        fitCertificate();
+        window.addEventListener("resize", fitCertificate);
+      });
+    </script>
   </body>
 </html>
