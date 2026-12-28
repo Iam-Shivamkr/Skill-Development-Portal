@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resume Builder | SkillUp Portal</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/resume-builder.css" />
+  </head>
+  <body class="portal-body">
+    <header class="portal-header">
+      <div class="portal-header-left">
+        <a class="portal-brand" href="../index.html">Skill<span>Up</span></a
+        ><span class="pill">STUDENT PORTAL</span>
+      </div>
+      <div class="portal-header-right">
+        <a href="../index.html">← Public Website</a>
+        <div class="user-chip">
+          <span class="user-circle">👨‍🎓</span> Shivam Kumar
+        </div>
+      </div>
+    </header>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <a class="side-link" href="../dashboard.html"
+          ><span class="side-emoji">▦</span> Overview</a
+        >
+        <div class="side-label">LEARNING MODULES</div>
+        <a class="side-link" href="profile.html"
+          ><span class="side-emoji">👤</span> Student Profile</a
+        ><a class="side-link" href="skills.html"
+          ><span class="side-emoji">📚</span> Skill Learning</a
+        ><a class="side-link" href="assessment.html"
+          ><span class="side-emoji">🧠</span> Skill Assessment</a
+        ><a class="side-link active" href="career.html"
+          ><span class="side-emoji">💼</span> Career Preparation</a
+        ><a class="side-link" href="progress.html"
+          ><span class="side-emoji">📈</span> Progress & Certificate</a
+        >
+        <div class="sidebar-bottom">
+          <a class="side-link" href="../index.html"
+            ><span class="side-emoji">↗</span> Visit Website</a
+          >
+        </div>
+      </aside>
+      <main class="portal-main">
+        <a class="rb-back-link" href="career.html">← Back to Career Preparation</a>
+        <div class="page-heading">
+          <div>
+            <div class="kicker">CAREER TOOL</div>
+            <h1>Resume Builder</h1>
+            <p>
+              Fill in your details and click Update Resume to build and print
+              your professional resume.
+            </p>
+          </div>
+          <div class="rb-heading-actions">
+            <button type="button" class="btn btn-primary" id="rbPrintButton">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+        <!-- Your code  -->
+
+        <section class="rb-editor">
+          <h2>Enter Your Details</h2>
+
+          <form id="rbResumeForm" autocomplete="off">
+            <div class="rb-form-grid">
+              <div class="rb-field">
+                <label for="rbNameInput">Full Name</label>
+                <input
+                  type="text"
+                  id="rbNameInput"
+                  name="resume_fullname"
+                  placeholder="Enter your full name"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rb-field">
+                <label for="rbRoleInput">Job Title</label>
+                <input
+                  type="text"
+                  id="rbRoleInput"
+                  name="resume_jobtitle"
+                  placeholder="Enter your job title"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rb-field">
+                <label for="rbEmailInput">Email</label>
+                <input
+                  type="email"
+                  id="rbEmailInput"
+                  name="resume_contact_email"
+                  placeholder="Enter your email address"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div class="rb-field">
+                <label for="rbPhoneInput">Phone Number</label>
+                <input
+                  type="tel"
+                  id="rbPhoneInput"
+                  name="resume_contact_phone"
+                  placeholder="Enter your phone number"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rb-field">
+                <label for="rbLocationInput">Location</label>
+                <input
+                  type="text"
+                  id="rbLocationInput"
+                  placeholder="City, State"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="rb-field">
+                <label for="rbPhotoInput">Profile Photo</label>
+                <input type="file" id="rbPhotoInput" accept="image/*" />
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbProfileInput">Career Objective / Profile</label>
+                <textarea
+                  id="rbProfileInput"
+                  placeholder="Write your career objective"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbEducationInput">Education</label>
+                <textarea
+                  id="rbEducationInput"
+                  placeholder="Enter your education details"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbSkillsInput">Technical Skills</label>
+                <textarea
+                  id="rbSkillsInput"
+                  placeholder="Enter one skill per line"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbExperienceInput">Internship / Experience</label>
+                <textarea
+                  id="rbExperienceInput"
+                  placeholder="Enter your internship or work experience"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbProjectsInput">Projects</label>
+                <textarea
+                  id="rbProjectsInput"
+                  placeholder="Enter your project details (separate projects with a blank line)"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbCertInput">Certifications &amp; Achievements</label>
+                <textarea
+                  id="rbCertInput"
+                  placeholder="Enter your certifications and achievements"
+                ></textarea>
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbLanguagesInput">Languages</label>
+                <input
+                  type="text"
+                  id="rbLanguagesInput"
+                  placeholder="Enter the languages you know"
+                />
+              </div>
+
+              <div class="rb-field rb-full">
+                <label for="rbReferencesInput">References (Optional)</label>
+                <textarea
+                  id="rbReferencesInput"
+                  placeholder="Enter reference details"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+
+          <div class="rb-actions">
+            <button type="button" class="rb-btn" id="rbUpdateButton">
+              Update Resume
+            </button>
+            <button
+              type="button"
+              class="rb-btn rb-btn-clear"
+              id="rbClearButton"
+            >
+              Clear All Details
+            </button>
+          </div>
+        </section>
+
+        <!-- Resume preview -->
+
+        <section class="rb-resume" aria-label="Resume Preview">
+          <aside class="rb-sidebar">
+            <div class="rb-photo" id="rbPhotoPreview">Your Photo</div>
+
+            <div class="rb-side-section">
+              <h3>Contact</h3>
+              <p id="rbContactPreview"></p>
+            </div>
+
+            <div class="rb-side-section">
+              <h3>Education</h3>
+              <p id="rbEducationPreview"></p>
+            </div>
+
+            <div class="rb-side-section">
+              <h3>Skills</h3>
+              <ul id="rbSkillsPreview"></ul>
+            </div>
+
+            <div class="rb-side-section">
+              <h3>Languages</h3>
+              <p id="rbLanguagesPreview"></p>
+            </div>
+          </aside>
+
+          <div class="rb-resume-main">
+            <div class="rb-top-header">
+              <h1 id="rbNamePreview"></h1>
+              <p id="rbRolePreview"></p>
+            </div>
+
+            <div class="rb-main-section">
+              <h3>Profile</h3>
+              <p id="rbProfilePreview"></p>
+            </div>
+
+            <div class="rb-main-section">
+              <h3>Work Experience</h3>
+              <p id="rbExperiencePreview"></p>
+            </div>
+
+            <div class="rb-main-section">
+              <h3>Projects</h3>
+              <div id="rbProjectsPreview"></div>
+            </div>
+
+            <div class="rb-main-section">
+              <h3>Certifications &amp; Achievements</h3>
+              <p id="rbCertPreview"></p>
+            </div>
+
+            <div class="rb-main-section" id="rbReferencesSection">
+              <h3>References</h3>
+              <p id="rbReferencesPreview"></p>
+            </div>
+          </div>
+        </section>
+
+        <p class="rb-hint">
+          Enter your details and click Update Resume to see the preview.
+        </p>
+
+        <!-- end your code  -->
+        <div class="portal-footer">
+          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+        </div>
+      </main>
+    </div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/modules.js"></script>
+    <script src="../js/portal.js"></script>
+    <script src="../js/resume-builder.js"></script>
+  </body>
+</html>

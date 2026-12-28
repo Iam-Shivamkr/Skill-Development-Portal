@@ -1,77 +1,258 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skill Assessment Module</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="questions.js" defer></script>
-    <script src="script.js" defer></script>
-  </head>
-
-  <body>
-    <h1>Skill Assessment Module</h1>
-
-    <!-- Screen one: choose a skill -->
-    <div class="screen screen-one">
-      <h2>Evaluate your Frontend Development Skills</h2>
-      <p class="intro">Test yourself by selecting one of the skills</p>
-
-      <div class="choices">
-        <label><input type="radio" name="choice" value="html" /> HTML</label>
-        <label><input type="radio" name="choice" value="css" /> CSS</label>
-        <label
-          ><input type="radio" name="choice" value="javascript" />
-          JavaScript</label
-        >
-      </div>
-
-      <button id="next-screen" type="button">Next</button>
-      <p id="error-message" class="error"></p>
-    </div>
-
-    <!-- Screen two: choose a difficulty -->
-    <div class="screen screen-two" hidden>
-      <h2>Difficulty Level</h2>
-
-      <div class="choices">
-        <label
-          ><input type="radio" name="difficulty" value="beginner" />
-          Beginner</label
-        >
-        <label
-          ><input type="radio" name="difficulty" value="intermediate" />
-          Intermediate</label
-        >
-        <label
-          ><input type="radio" name="difficulty" value="advanced" />
-          Advanced</label
-        >
-      </div>
-
-      <div class="navigation">
-        <button id="previous-screen" type="button">Previous</button>
-        <button id="start-quiz" type="button">Start Quiz</button>
-      </div>
-      <p id="difficulty-error" class="error"></p>
-    </div>
-
-    <!-- Screen three: one question at a time -->
-    <div class="screen screen-three" hidden>
-      <p id="progress" class="intro"></p>
-      <h2 id="question-text"></h2>
-      <div id="options" class="options"></div>
-      <button id="next-question" type="button">Next</button>
-      <p id="answer-error" class="error"></p>
-    </div>
-
-    <!-- Screen four: results -->
-    <div class="screen screen-four" hidden>
-      <h2>Your Results</h2>
-      <p id="result-topic" class="intro"></p>
-      <p id="result-score" class="score"></p>
-      <p id="result-level" class="level"></p>
-      <button id="restart" type="button">Try another quiz</button>
-    </div>
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>SkillUp | Skill Development Portal</title>
+        <meta name="description" content="Learn skills, assess your knowledge and prepare for your career." />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/global.css" />
+        <link rel="stylesheet" href="css/home.css" />
+        <link rel="stylesheet" href="css/responsive.css" />
+    </head>
+    <body>
+        <header class="public-header">
+            <div class="container nav-row">
+                <a class="logo" href="index.html"><span class="logo-icon">S</span> Skill<span>Up</span></a
+                ><button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+                <nav id="publicNav">
+                    <a class="nav-active" href="#home">Home</a><a href="#about">About</a><a href="#modules">Modules</a
+                    ><a href="#team">Our Team</a>
+                </nav>
+                <a class="btn btn-primary nav-btn" href="dashboard.html">Open Portal <span>↗</span></a>
+            </div>
+        </header>
+        <main>
+            <section class="hero" id="home">
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <div class="kicker"><i></i> STUDENT SKILL DEVELOPMENT PLATFORM</div>
+                        <h1>Learn today.<br /><em>Lead tomorrow.</em></h1>
+                        <p>
+                            Build valuable skills, check your knowledge, prepare for your career and celebrate every
+                            step of your learning journey — all in one place.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary btn-lg" href="dashboard.html"
+                                >Explore Student Portal <span>→</span></a
+                            ><a class="btn btn-ghost btn-lg" href="#modules">Discover Modules</a>
+                        </div>
+                        <div class="hero-note">
+                            <div class="mini-avatars"><span>🎓</span><span>💻</span><span>🚀</span></div>
+                            <div>
+                                <strong>Learn at your own pace</strong
+                                ><small>Skills, practice and progress in one portal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-art">
+                        <div class="art-orbit orbit-one"></div>
+                        <div class="art-orbit orbit-two"></div>
+                        <div class="hero-panel">
+                            <div class="panel-top">
+                                <span class="tiny-label">MY LEARNING OVERVIEW</span
+                                ><span class="live-pill">● LIVE DEMO</span>
+                            </div>
+                            <div class="welcome-mini">
+                                <div>
+                                    <small>Welcome back, learner!</small>
+                                    <h3>Keep growing ✨</h3>
+                                </div>
+                                <div class="profile-bubble">👨‍🎓</div>
+                            </div>
+                            <div class="mini-stat-row">
+                                <div class="mini-stat"><span>Skills enrolled</span><b>04</b></div>
+                                <div class="mini-stat">
+                                    <span>Learning streak</span><b>07 <small>days</small></b>
+                                </div>
+                            </div>
+                            <div class="progress-head"><span>Weekly learning goal</span><b>68%</b></div>
+                            <div class="progress-line"><span style="width: 68%"></span></div>
+                            <div class="week-bars">
+                                <i style="height: 35%"></i><i style="height: 55%"></i><i style="height: 42%"></i
+                                ><i style="height: 78%"></i><i style="height: 60%"></i><i style="height: 92%"></i
+                                ><i class="current" style="height: 72%"></i>
+                            </div>
+                            <div class="week-labels">
+                                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span
+                                ><span>S</span>
+                            </div>
+                        </div>
+                        <div class="float-chip chip-achieve">
+                            🏆
+                            <span><b>New milestone!</b><small>Keep up the great work</small></span>
+                        </div>
+                        <div class="float-chip chip-skill">
+                            ⚡
+                            <span><b>Skills that matter</b><small>Start learning today</small></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="trust-strip">
+                <div class="container trust-grid">
+                    <div><b>Learn</b><span>Useful skills & resources</span></div>
+                    <div><b>Practice</b><span>Interactive assessments</span></div>
+                    <div><b>Prepare</b><span>Career-ready tools</span></div>
+                    <div><b>Progress</b><span>Track your achievements</span></div>
+                </div>
+            </section>
+            <section class="section" id="about">
+                <div class="container about-grid">
+                    <div>
+                        <div class="kicker">ABOUT THE PORTAL</div>
+                        <h2>A smarter way to<br /><em>build your skills.</em></h2>
+                        <p class="section-desc">
+                            SkillUp is a frontend learning portal concept created to help students explore learning
+                            paths, practice what they know, and prepare for future opportunities through a simple,
+                            student-friendly experience.
+                        </p>
+                        <a href="dashboard.html" class="text-link">Visit the student portal <span>→</span></a>
+                    </div>
+                    <div class="about-cards">
+                        <article class="about-card">
+                            <span class="about-icon orange">🧭</span>
+                            <h3>Learn with direction</h3>
+                            <p>Explore skill areas and helpful learning resources.</p>
+                        </article>
+                        <article class="about-card">
+                            <span class="about-icon purple">🧩</span>
+                            <h3>Practice with purpose</h3>
+                            <p>Check your knowledge and understand your skill level.</p>
+                        </article>
+                        <article class="about-card">
+                            <span class="about-icon green">🌱</span>
+                            <h3>Grow step by step</h3>
+                            <p>Follow your progress and celebrate achievements.</p>
+                        </article>
+                        <article class="about-card">
+                            <span class="about-icon blue">💼</span>
+                            <h3>Prepare for careers</h3>
+                            <p>Build a resume and practice interview questions.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section modules-section" id="modules">
+                <div class="container">
+                    <div class="section-title">
+                        <div class="kicker centered">PORTAL FEATURES</div>
+                        <h2>Everything you need to <em>level up</em></h2>
+                        <p>Explore the portal's learning and career modules.</p>
+                    </div>
+                    <div class="module-grid">
+                        <a class="module-card" href="pages/profile.html"
+                            ><span class="module-icon orange">👤</span><span class="module-tag">01 · STUDENT</span>
+                            <h3>Dashboard & Profile</h3>
+                            <p>Your learning overview, student details and enrolled skills in one place.</p>
+                            <span class="module-link">Open module ↗</span></a
+                        >
+                        <a class="module-card" href="pages/skills.html"
+                            ><span class="module-icon purple">📚</span><span class="module-tag">02 · LEARNING</span>
+                            <h3>Skill Learning</h3>
+                            <p>Explore technical and soft skills, resources and learning pathways.</p>
+                            <span class="module-link">Explore skills ↗</span></a
+                        >
+                        <a class="module-card" href="pages/assessment.html"
+                            ><span class="module-icon blue">🧠</span><span class="module-tag">03 · PRACTICE</span>
+                            <h3>Skill Assessment</h3>
+                            <p>Take short quizzes, get evaluated and see your learning level.</p>
+                            <span class="module-link">Start assessment ↗</span></a
+                        >
+                        <a class="module-card" href="pages/career.html"
+                            ><span class="module-icon green">💼</span><span class="module-tag">04 · CAREER</span>
+                            <h3>Career Preparation</h3>
+                            <p>Create a resume and practice common interview questions.</p>
+                            <span class="module-link">Prepare for career ↗</span></a
+                        >
+                        <a class="module-card" href="pages/progress.html"
+                            ><span class="module-icon yellow">📈</span><span class="module-tag">05 · ACHIEVEMENTS</span>
+                            <h3>Progress & Certificate</h3>
+                            <p>Track completed skills, progress indicators and certificates.</p>
+                            <span class="module-link">View progress ↗</span></a
+                        >
+                        <a class="module-card featured-card" href="dashboard.html"
+                            ><span class="module-icon white">🚀</span
+                            ><span class="module-tag">YOUR LEARNING SPACE</span>
+                            <h3>Student Portal</h3>
+                            <p>Open your dashboard and access every module from one central panel.</p>
+                            <span class="module-link">Open portal ↗</span></a
+                        >
+                    </div>
+                </div>
+            </section>
+            <section class="section team-section" id="team">
+                <div class="container">
+                    <div class="section-title">
+                        <div class="kicker centered">MEET THE TEAM</div>
+                        <h2>Built by learners, <em>for learners.</em></h2>
+                        <p>Frontend internship project · Team of six</p>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-card team-lead">
+                            <div class="team-avatar">SK</div>
+                            <h3>Shivam Kumar</h3>
+                            <span>Team Lead & Integration</span><small>Home · UI system · Integration</small>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar avatar-pink">BA</div>
+                            <h3>Bhumi Aggarwal</h3>
+                            <span>Student Dashboard & Profile</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar avatar-blue">SS</div>
+                            <h3>Siva Santhiya</h3>
+                            <span>Learning Progress & Certificate</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar avatar-green">YH</div>
+                            <h3>Yashaswi Holkar</h3>
+                            <span>Skill Learning Module</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar avatar-purple">UM</div>
+                            <h3>Unathi Masaba</h3>
+                            <span>Skill Assessment Module</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar avatar-yellow">AR</div>
+                            <h3>Asvira R</h3>
+                            <span>Career Preparation Module</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="cta-section">
+                <div class="container cta-box">
+                    <div>
+                        <div class="kicker">YOUR NEXT STEP STARTS HERE</div>
+                        <h2>Make learning count.<br /><em>Start your journey.</em></h2>
+                        <p>Open the student portal and explore what you can achieve.</p>
+                    </div>
+                    <a class="btn btn-light btn-lg" href="dashboard.html">Open Student Portal ↗</a>
+                </div>
+            </section>
+        </main>
+        <footer class="public-footer">
+            <div class="container footer-top">
+                <a class="logo logo-light" href="index.html"><span class="logo-icon">S</span> Skill<span>Up</span></a>
+                <p>Learn skills. Build confidence. Prepare for tomorrow.</p>
+                <div class="footer-nav">
+                    <a href="#home">Home</a><a href="#about">About</a><a href="#modules">Modules</a
+                    ><a href="#team">Team</a><a href="dashboard.html">Portal</a>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <span>© <span id="year"></span> Skill Development Portal</span
+                ><span>Frontend Internship Project · Team Eklavya</span>
+            </div>
+        </footer>
+        <script src="js/common.js"></script>
+    </body>
 </html>

@@ -1,0 +1,346 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skill Learning | SkillUp Portal</title>
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+
+  <body class="portal-body">
+    <header class="portal-header">
+      <div class="portal-header-left">
+        <a class="portal-brand" href="../index.html">
+          Skill<span>Up</span>
+        </a>
+        <span class="pill">STUDENT PORTAL</span>
+      </div>
+
+      <div class="portal-header-right">
+        <a href="../index.html">← Public Website</a>
+        <div class="user-chip">
+          <span class="user-circle">👨‍🎓</span> Shivam Kumar
+        </div>
+      </div>
+    </header>
+
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="side-link" href="../dashboard.html">
+          <span class="side-emoji">▦</span> Overview
+        </a>
+
+        <div class="side-label">LEARNING MODULES</div>
+
+        <a class="side-link" href="profile.html">
+          <span class="side-emoji">👤</span> Student Profile
+        </a>
+
+        <a class="side-link active" href="skills.html">
+          <span class="side-emoji">📚</span> Skill Learning
+        </a>
+
+        <a class="side-link" href="assessment.html">
+          <span class="side-emoji">🧠</span> Skill Assessment
+        </a>
+
+        <a class="side-link" href="career.html">
+          <span class="side-emoji">💼</span> Career Preparation
+        </a>
+
+        <a class="side-link" href="progress.html">
+          <span class="side-emoji">📈</span> Progress & Certificate
+        </a>
+
+        <div class="sidebar-bottom">
+          <a class="side-link" href="../index.html">
+            <span class="side-emoji">↗</span> Visit Website
+          </a>
+        </div>
+      </aside>
+
+      <main class="portal-main">
+
+        <div class="page-heading">
+          <div>
+            <div class="kicker">LEARNING MODULE</div>
+            <h1>Explore Skills</h1>
+            <p>
+              Discover technical and soft skills and enroll in learning
+              pathways.
+            </p>
+          </div>
+        </div>
+
+        <!-- Skill Search -->
+        <div class="skill-toolbar">
+          <div class="skill-search">
+            <span>🔍</span>
+            <input
+              type="text"
+              id="skillSearch"
+              placeholder="Search skills..."
+              aria-label="Search skills"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="skill-filters">
+          <button class="skill-filter active" data-filter="all">
+            All Skills
+          </button>
+
+          <button class="skill-filter" data-filter="frontend">
+            Frontend Development
+          </button>
+
+          <button class="skill-filter" data-filter="backend">
+            Backend Development
+          </button>
+
+          <button class="skill-filter" data-filter="programming">
+            Programming Languages
+          </button>
+
+          <button class="skill-filter" data-filter="soft">
+            Soft Skills
+          </button>
+        </div>
+
+        <!-- Skill Cards -->
+        <div class="module-cards skill-grid" id="skillCards">
+
+          <article
+            class="resource-card skill-card"
+            data-name="html5 html web structure"
+            data-category="frontend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon orange">🌐</span>
+              <span class="pill">Frontend</span>
+            </div>
+            <h3>HTML5</h3>
+            <p>
+              Learn to structure web pages using elements, forms,
+              semantic tags and modern HTML.
+            </p>
+            <div class="skill-card-footer">
+              <span>Beginner</span>
+              <button class="btn btn-primary" data-enroll="html">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="css3 css styling responsive design"
+            data-category="frontend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon blue">🎨</span>
+              <span class="pill">Frontend</span>
+            </div>
+            <h3>CSS3</h3>
+            <p>
+              Understand styling, layouts, Flexbox, Grid,
+              animations and responsive web design.
+            </p>
+            <div class="skill-card-footer">
+              <span>Beginner</span>
+              <button class="btn btn-primary" data-enroll="css">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="javascript js programming"
+            data-category="frontend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon yellow">⚡</span>
+              <span class="pill">Frontend</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>
+              Build interactive websites using variables, functions,
+              DOM manipulation and modern JavaScript.
+            </p>
+            <div class="skill-card-footer">
+              <span>Intermediate</span>
+              <button class="btn btn-primary" data-enroll="javascript">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="react reactjs frontend library"
+            data-category="frontend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon blue">⚛️</span>
+              <span class="pill">Frontend</span>
+            </div>
+            <h3>React.js</h3>
+            <p>
+              Explore components, props, state, hooks and
+              building modern user interfaces.
+            </p>
+            <div class="skill-card-footer">
+              <span>Intermediate</span>
+              <button class="btn btn-primary" data-enroll="react">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="nodejs node backend"
+            data-category="backend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon green">🟢</span>
+              <span class="pill">Backend</span>
+            </div>
+            <h3>Node.js</h3>
+            <p>
+              Learn server-side JavaScript, modules, asynchronous
+              programming and backend fundamentals.
+            </p>
+            <div class="skill-card-footer">
+              <span>Intermediate</span>
+              <button class="btn btn-primary" data-enroll="nodejs">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="mongodb database backend"
+            data-category="backend"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon green">🍃</span>
+              <span class="pill">Backend</span>
+            </div>
+            <h3>MongoDB</h3>
+            <p>
+              Understand NoSQL databases, collections, documents
+              and basic database operations.
+            </p>
+            <div class="skill-card-footer">
+              <span>Intermediate</span>
+              <button class="btn btn-primary" data-enroll="mongodb">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="python programming language"
+            data-category="programming"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon yellow">🐍</span>
+              <span class="pill">Programming</span>
+            </div>
+            <h3>Python</h3>
+            <p>
+              Get started with Python syntax, variables, loops,
+              functions and problem solving.
+            </p>
+            <div class="skill-card-footer">
+              <span>Beginner</span>
+              <button class="btn btn-primary" data-enroll="python">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="communication speaking interpersonal"
+            data-category="soft"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon purple">💬</span>
+              <span class="pill">Soft Skill</span>
+            </div>
+            <h3>Communication</h3>
+            <p>
+              Improve verbal communication, active listening,
+              confidence and professional interaction.
+            </p>
+            <div class="skill-card-footer">
+              <span>Beginner</span>
+              <button class="btn btn-primary" data-enroll="communication">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="resource-card skill-card"
+            data-name="problem solving logical thinking"
+            data-category="soft"
+          >
+            <div class="skill-card-top">
+              <span class="skill-icon orange">🧩</span>
+              <span class="pill">Soft Skill</span>
+            </div>
+            <h3>Problem Solving</h3>
+            <p>
+              Develop logical thinking, analytical skills
+              and structured approaches to challenges.
+            </p>
+            <div class="skill-card-footer">
+              <span>Beginner</span>
+              <button class="btn btn-primary" data-enroll="problem-solving">
+                Enroll Now
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <p
+          id="skillEmpty"
+          class="notice"
+          style="display: none; margin-top: 15px"
+        >
+          No matching skills found.
+        </p>
+
+        <div class="portal-footer">
+          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+        </div>
+
+      </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/modules.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skill Assessment | SkillUp Portal</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body class="portal-body">
+    <header class="portal-header">
+      <div class="portal-header-left">
+        <a class="portal-brand" href="../index.html">Skill<span>Up</span></a
+        ><span class="pill">STUDENT PORTAL</span>
+      </div>
+      <div class="portal-header-right">
+        <a href="../index.html">← Public Website</a>
+        <div class="user-chip">
+          <span class="user-circle">👨‍🎓</span> Shivam Kumar
+        </div>
+      </div>
+    </header>
+
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <a class="side-link" href="../dashboard.html"
+          ><span class="side-emoji">▦</span> Overview</a
+        >
+        <div class="side-label">LEARNING MODULES</div>
+        <a class="side-link" href="profile.html"
+          ><span class="side-emoji">👤</span> Student Profile</a
+        ><a class="side-link" href="skills.html"
+          ><span class="side-emoji">📚</span> Skill Learning</a
+        ><a class="side-link active" href="assessment.html"
+          ><span class="side-emoji">🧠</span> Skill Assessment</a
+        ><a class="side-link" href="career.html"
+          ><span class="side-emoji">💼</span> Career Preparation</a
+        ><a class="side-link" href="progress.html"
+          ><span class="side-emoji">📈</span> Progress & Certificate</a
+        >
+        <div class="sidebar-bottom">
+          <a class="side-link" href="../index.html"
+            ><span class="side-emoji">↗</span> Visit Website</a
+          >
+        </div>
+      </aside>
+
+      <main class="portal-main">
+        <div class="page-heading">
+          <div>
+            <div class="kicker">PRACTICE MODULE</div>
+            <h1>Skill Assessment</h1>
+            <p>
+              Take this quick HTML & web basics quiz to check your knowledge.
+            </p>
+          </div>
+        </div>
+        <!-- Your code  -->
+        <div id="quiz-menu">
+          <div class="container quiz-card">
+            <h4>HTML QUIZ</h4>
+            <p>Test your knowledge of tags, elements and attributes.</p>
+            <button class="quiz-choice" type="button" data-quiz="HTML">
+              Start Quiz
+            </button>
+          </div>
+
+          <div class="container quiz-card">
+            <h4>CSS QUIZ</h4>
+            <p>Test your knowledge of selectors, colours and spacing.</p>
+            <button class="quiz-choice" type="button" data-quiz="CSS">
+              Start Quiz
+            </button>
+          </div>
+
+          <div class="container quiz-card">
+            <h4>JAVASCRIPT QUIZ</h4>
+            <p>Test your knowledge of variables, arrays and functions.</p>
+            <button class="quiz-choice" type="button" data-quiz="JavaScript">
+              Start Quiz
+            </button>
+          </div>
+
+          <div class="container quiz-card">
+            <h4>WEB DEVELOPMENT QUIZ</h4>
+            <p>Test your knowledge of browsers, hosting and Git.</p>
+            <button
+              class="quiz-choice"
+              type="button"
+              data-quiz="Web Development"
+            >
+              Start Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- The chosen quiz is shown here -->
+        <div class="container quiz-card" id="quiz-area" hidden>
+          <h4 id="quiz-title"></h4>
+
+          <!-- Questions are hidden until the quiz starts -->
+          <div id="quiz-box" hidden>
+            <p id="quiz-progress"></p>
+            <h4 id="quiz-question"></h4>
+            <div id="quiz-options"></div>
+            <button id="quiz-next" type="button">Next</button>
+            <p id="quiz-message"></p>
+          </div>
+
+          <!-- Results are hidden until the quiz ends -->
+          <div id="quiz-result" hidden>
+            <h4>Your Result</h4>
+            <p id="quiz-score"></p>
+            <p id="quiz-level"></p>
+            <button id="quiz-restart" type="button">Try Again</button>
+            <button id="quiz-back" type="button">Choose Another Quiz</button>
+          </div>
+        </div>
+
+        <style>
+          .quiz-card {
+            background: #ffffff;
+            color: #111827;
+          }
+
+          .quiz-card h4,
+          .quiz-card label {
+            color: #111827;
+          }
+
+          .quiz-card p {
+            color: #6b7280;
+          }
+
+          .quiz-card button {
+            background: #f97316;
+            color: white;
+            border: 1px solid #f97316;
+            border-radius: 4px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: bold;
+          }
+
+          .quiz-card button:hover {
+            background: #ea580c;
+            border-color: #ea580c;
+          }
+
+          .quiz-card input[type="radio"] {
+            accent-color: #f97316;
+          }
+
+          .quiz-card #quiz-message {
+            color: #111827;
+            font-weight: bold;
+          }
+
+          .quiz-card #quiz-score {
+            color: #16a34a; /* green: success status */
+            font-weight: bold;
+          }
+
+          #quiz-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+          }
+
+          .quiz-card {
+            padding: 20px;
+            border: 1px solid #f97316;
+            border-radius: 8px;
+          }
+
+          .quiz-card button {
+            margin-top: 12px;
+          }
+
+          /* Makes sure hidden parts stay hidden */
+          #quiz-menu[hidden],
+          #quiz-area[hidden] {
+            display: none;
+          }
+
+          #quiz-options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+          }
+        </style>
+
+        <script>
+          {
+            const quizzes = {
+              HTML: [
+                {
+                  text: "What does HTML stand for?",
+                  options: [
+                    "Hyperlink Markup Language",
+                    "HighText Machine Language",
+                    "HyperText Markup Language",
+                  ],
+                  correct: 2,
+                },
+                {
+                  text: "Which HTML element is used for the largest heading?",
+                  options: ["<h1>", "<heading>", "<h6>"],
+                  correct: 0,
+                },
+                {
+                  text: "Which tag creates a hyperlink?",
+                  options: ["<link>", "<a>", "<href>"],
+                  correct: 1,
+                },
+                {
+                  text: "Which HTML element is used to insert a line break?",
+                  options: ["<br>", "<break>", "<lb>"],
+                  correct: 0,
+                },
+                {
+                  text: "Which element defines a paragraph?",
+                  options: ["<para>", "<text>", "<p>"],
+                  correct: 2,
+                },
+                {
+                  text: "Which attribute gives the image file location on an <img> element?",
+                  options: ["href", "src", "alt"],
+                  correct: 1,
+                },
+                {
+                  text: "Which element creates an unordered list?",
+                  options: ["<ol>", "<ul>", "<li>"],
+                  correct: 1,
+                },
+                {
+                  text: "What is the alt attribute of an image used for?",
+                  options: [
+                    "The image's width",
+                    "The image's file location",
+                    "Text that describes the image",
+                  ],
+                  correct: 2,
+                },
+                {
+                  text: "Which element holds the content shown on the page?",
+                  options: ["<body>", "<head>", "<meta>"],
+                  correct: 0,
+                },
+                {
+                  text: "Which input type lets the user pick only one option in a group?",
+                  options: ["checkbox", "radio", "text"],
+                  correct: 1,
+                },
+              ],
+              CSS: [
+                {
+                  text: "What does CSS stand for?",
+                  options: [
+                    "Creative Style System",
+                    "Cascading Style Sheets",
+                    "Computer Styled Sections",
+                  ],
+                  correct: 1,
+                },
+                {
+                  text: "Which property changes the text colour?",
+                  options: ["font-color", "text-color", "color"],
+                  correct: 2,
+                },
+                {
+                  text: "Which property changes the background colour?",
+                  options: ["background-color", "color-background", "bgcolor"],
+                  correct: 0,
+                },
+                {
+                  text: 'How do you select an element with id "menu"?',
+                  options: [".menu", "#menu", "menu"],
+                  correct: 1,
+                },
+                {
+                  text: 'How do you select elements with class "card"?',
+                  options: [".card", "#card", "*card"],
+                  correct: 0,
+                },
+                {
+                  text: "Which property changes the size of text?",
+                  options: ["text-size", "font-style", "font-size"],
+                  correct: 2,
+                },
+                {
+                  text: "Which property adds space inside an element's border?",
+                  options: ["margin", "padding", "spacing"],
+                  correct: 1,
+                },
+                {
+                  text: "Which property adds space outside an element's border?",
+                  options: ["padding", "margin", "gap"],
+                  correct: 1,
+                },
+                {
+                  text: "Which value makes text bold with font-weight?",
+                  options: ["heavy-text", "strong", "bold"],
+                  correct: 2,
+                },
+                {
+                  text: "Which property centres the text inside a block?",
+                  options: ["text-align", "align-text", "font-align"],
+                  correct: 0,
+                },
+              ],
+              JavaScript: [
+                {
+                  text: "Which keyword declares a variable that cannot be reassigned?",
+                  options: ["const", "let", "var"],
+                  correct: 0,
+                },
+                {
+                  text: "What is the index of the first item in an array?",
+                  options: ["1", "0", "-1"],
+                  correct: 1,
+                },
+                {
+                  text: "Which operator checks value and type are equal?",
+                  options: ["==", "=", "==="],
+                  correct: 2,
+                },
+                {
+                  text: "Which method prints to the browser console?",
+                  options: ["console.log()", "print()", "document.print()"],
+                  correct: 0,
+                },
+                {
+                  text: "How do you write a single-line comment?",
+                  options: ["<!-- comment -->", "// comment", "# comment"],
+                  correct: 1,
+                },
+                {
+                  text: "Which property gives the number of items in an array?",
+                  options: ["length", "size", "count"],
+                  correct: 0,
+                },
+                {
+                  text: 'What does "5" + 2 give?',
+                  options: ["7", "An error", '"52"'],
+                  correct: 2,
+                },
+                {
+                  text: "Which symbol pairs are used to create an object?",
+                  options: ["[ ]", "{ }", "( )"],
+                  correct: 1,
+                },
+                {
+                  text: "Which keyword sends a value back from a function?",
+                  options: ["break", "return", "send"],
+                  correct: 1,
+                },
+                {
+                  text: "Which event happens when a button is pressed with the mouse?",
+                  options: ["press", "hover", "click"],
+                  correct: 2,
+                },
+              ],
+              "Web Development": [
+                {
+                  text: "What does a web browser do?",
+                  options: [
+                    "Stores the website's database",
+                    "Displays web pages",
+                    "Writes code for you",
+                  ],
+                  correct: 1,
+                },
+                {
+                  text: "What does URL stand for?",
+                  options: [
+                    "Universal Reference Link",
+                    "Unified Routing Language",
+                    "Uniform Resource Locator",
+                  ],
+                  correct: 2,
+                },
+                {
+                  text: "What is responsive design?",
+                  options: [
+                    "A layout that adapts to different screen sizes",
+                    "A page that loads instantly",
+                    "A site that replies to emails",
+                  ],
+                  correct: 0,
+                },
+                {
+                  text: "Which protocol is the secure version of HTTP?",
+                  options: ["FTP", "SMTP", "HTTPS"],
+                  correct: 2,
+                },
+                {
+                  text: "What does front-end development focus on?",
+                  options: [
+                    "What users see and interact with",
+                    "Managing server databases",
+                    "Installing network cables",
+                  ],
+                  correct: 0,
+                },
+                {
+                  text: "Which status code means a page was not found?",
+                  options: ["200", "404", "500"],
+                  correct: 1,
+                },
+                {
+                  text: "What is Git mainly used for?",
+                  options: [
+                    "Designing images",
+                    "Hosting a database",
+                    "Tracking changes to code",
+                  ],
+                  correct: 2,
+                },
+                {
+                  text: "Which command sends your commits to GitHub?",
+                  options: ["git push", "git commit", "git add"],
+                  correct: 0,
+                },
+                {
+                  text: "What is web hosting?",
+                  options: [
+                    "Designing a website's logo",
+                    "Storing a website on a server so people can access it",
+                    "Writing a website's styles",
+                  ],
+                  correct: 1,
+                },
+                {
+                  text: "What does DNS do?",
+                  options: [
+                    "Translates domain names into IP addresses",
+                    "Encrypts passwords",
+                    "Compresses images",
+                  ],
+                  correct: 0,
+                },
+              ],
+            };
+
+            // 2. The parts of the page we need
+            const title = document.querySelector("#quiz-title");
+            const menu = document.querySelector("#quiz-menu");
+            const quizArea = document.querySelector("#quiz-area");
+            const choiceButtons = document.querySelectorAll(".quiz-choice");
+            const backButton = document.querySelector("#quiz-back");
+            const quizBox = document.querySelector("#quiz-box");
+            const progress = document.querySelector("#quiz-progress");
+            const questionText = document.querySelector("#quiz-question");
+            const optionsBox = document.querySelector("#quiz-options");
+            const nextButton = document.querySelector("#quiz-next");
+            const message = document.querySelector("#quiz-message");
+            const resultBox = document.querySelector("#quiz-result");
+            const scoreText = document.querySelector("#quiz-score");
+            const levelText = document.querySelector("#quiz-level");
+            const restartButton = document.querySelector("#quiz-restart");
+
+            // What we remember between clicks
+            let quizName = ""; // the quiz the user chose
+            let questions = []; // the questions of that quiz
+            let current = 0; // which question we are on
+            let score = 0; // number of correct answers
+
+            // Show the current question with its radio buttons
+            function showQuestion() {
+              const question = questions[current];
+
+              progress.textContent =
+                "Question " + (current + 1) + " of " + questions.length;
+              questionText.textContent = question.text;
+              optionsBox.textContent = ""; // remove the old options
+              message.textContent = ""; // remove the old warning
+
+              for (let i = 0; i < question.options.length; i++) {
+                const label = document.createElement("label");
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = "quiz-answer";
+                radio.value = i;
+
+                label.append(radio, " " + question.options[i]);
+                optionsBox.appendChild(label);
+              }
+            }
+
+            // Begin from the first question
+            function startQuiz() {
+              current = 0;
+              score = 0;
+              questions = quizzes[quizName];
+              title.textContent = quizName.toUpperCase() + " QUIZ";
+              menu.hidden = true;
+              quizArea.hidden = false;
+              resultBox.hidden = true;
+              quizBox.hidden = false;
+              showQuestion();
+            }
+
+            // Show the score and level
+            function showResult() {
+              const percentage = (score / questions.length) * 100;
+              let level = "Beginner";
+
+              if (percentage >= 80) {
+                level = "Advanced";
+              } else if (percentage >= 50) {
+                level = "Intermediate";
+              }
+
+              quizBox.hidden = true;
+              resultBox.hidden = false;
+              scoreText.textContent =
+                "Score: " + score + " / " + questions.length;
+              levelText.textContent = "Level: " + level;
+
+              // Save the result so other pages can read it
+              const saved =
+                JSON.parse(localStorage.getItem("assessmentResults")) || {};
+              saved[quizName] = {
+                score: score,
+                total: questions.length,
+                level: level,
+              };
+              localStorage.setItem("assessmentResults", JSON.stringify(saved));
+            }
+
+            // Button clicks
+            for (let i = 0; i < choiceButtons.length; i++) {
+              choiceButtons[i].addEventListener("click", function () {
+                quizName = choiceButtons[i].dataset.quiz;
+                startQuiz();
+              });
+            }
+
+            backButton.addEventListener("click", function () {
+              quizArea.hidden = true;
+              menu.hidden = false;
+            });
+
+            restartButton.addEventListener("click", startQuiz);
+
+            nextButton.addEventListener("click", function () {
+              const picked = document.querySelector(
+                'input[name="quiz-answer"]:checked',
+              );
+
+              if (picked === null) {
+                message.textContent = "Please select an answer";
+                return;
+              }
+
+              // A radio value is text, so turn it into a number first
+              if (Number(picked.value) === questions[current].correct) {
+                score++;
+              }
+
+              current++;
+
+              if (current < questions.length) {
+                showQuestion();
+              } else {
+                showResult();
+              }
+            });
+          }
+        </script>
+        <!-- end your code  -->
+        <div class="portal-footer">
+          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+        </div>
+      </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/modules.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

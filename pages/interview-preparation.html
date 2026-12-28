@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interview Preparation | SkillUp Portal</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/interview-preparation.css" />
+  </head>
+  <body class="portal-body">
+    <header class="portal-header">
+      <div class="portal-header-left">
+        <a class="portal-brand" href="../index.html">Skill<span>Up</span></a
+        ><span class="pill">STUDENT PORTAL</span>
+      </div>
+      <div class="portal-header-right">
+        <a href="../index.html">← Public Website</a>
+        <div class="user-chip">
+          <span class="user-circle">👨‍🎓</span> Shivam Kumar
+        </div>
+      </div>
+    </header>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <a class="side-link" href="../dashboard.html"
+          ><span class="side-emoji">▦</span> Overview</a
+        >
+        <div class="side-label">LEARNING MODULES</div>
+        <a class="side-link" href="profile.html"
+          ><span class="side-emoji">👤</span> Student Profile</a
+        ><a class="side-link" href="skills.html"
+          ><span class="side-emoji">📚</span> Skill Learning</a
+        ><a class="side-link" href="assessment.html"
+          ><span class="side-emoji">🧠</span> Skill Assessment</a
+        ><a class="side-link active" href="career.html"
+          ><span class="side-emoji">💼</span> Career Preparation</a
+        ><a class="side-link" href="progress.html"
+          ><span class="side-emoji">📈</span> Progress & Certificate</a
+        >
+        <div class="sidebar-bottom">
+          <a class="side-link" href="../index.html"
+            ><span class="side-emoji">↗</span> Visit Website</a
+          >
+        </div>
+      </aside>
+      <main class="portal-main">
+        <a class="ip-back-link" href="career.html">← Back to Career Preparation</a>
+        <div class="page-heading">
+          <div>
+            <div class="kicker">CAREER TOOL</div>
+            <h1>Interview Preparation</h1>
+            <p>
+              Click a question to reveal a sample answer approach. Make the
+              answer your own.
+            </p>
+          </div>
+        </div>
+        <!-- Your code  -->
+
+        <section class="card ip-progress-card">
+          <div class="ip-progress-info">
+            <div class="ip-progress-head">
+              <span>Preparation Progress</span>
+              <span id="ipProgressText">0 / 12 practiced (0%)</span>
+            </div>
+            <div class="ip-progress-track">
+              <div class="ip-progress-fill" id="ipProgressFill"></div>
+            </div>
+            <p class="ip-progress-note">
+              Your practiced questions are saved automatically in this browser.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary ip-reset-btn"
+            id="ipResetButton"
+          >
+            Reset Progress
+          </button>
+        </section>
+
+        <div class="ip-toolbar">
+          <div class="ip-search">
+            <span aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="ipSearchInput"
+              placeholder="Search interview questions or topics..."
+              aria-label="Search interview questions"
+            />
+          </div>
+        </div>
+
+        <div class="ip-filters" role="group" aria-label="Question categories">
+          <button type="button" class="ip-filter-btn active" data-category="all">
+            All Questions
+          </button>
+          <button type="button" class="ip-filter-btn" data-category="hr">
+            HR &amp; Behavioral
+          </button>
+          <button type="button" class="ip-filter-btn" data-category="htmlcss">
+            HTML &amp; CSS
+          </button>
+          <button type="button" class="ip-filter-btn" data-category="javascript">
+            JavaScript
+          </button>
+          <button type="button" class="ip-filter-btn" data-category="projects">
+            Projects &amp; Problem Solving
+          </button>
+        </div>
+
+        <section class="ip-list" id="ipQuestionList" aria-live="polite"></section>
+
+        <p class="notice ip-empty" id="ipEmptyNotice">
+          No matching interview questions found. Try a different search or category.
+        </p>
+
+        <!-- end your code  -->
+        <div class="portal-footer">
+          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+        </div>
+      </main>
+    </div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/modules.js"></script>
+    <script src="../js/portal.js"></script>
+    <script src="../js/interview-preparation.js"></script>
+  </body>
+</html>
