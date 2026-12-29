@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard | SkillUp Portal</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body class="portal-body">
+    <header class="portal-header">
+      <div class="portal-header-left">
+        <a class="portal-brand" href="../index.html">Skill<span>Up</span></a
+        ><span class="pill">STUDENT PORTAL</span>
+      </div>
+      <div class="portal-header-right">
+        <a href="../index.html">← Public Website</a>
+        <div class="user-chip">
+          <span class="user-circle">👨‍🎓</span> Shivam Kumar
+        </div>
+      </div>
+    </header>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <a class="side-link active" href="dashboard.html"
+          ><span class="side-emoji">▦</span> Overview</a
+        >
+        <div class="side-label">LEARNING MODULES</div>
+        <a class="side-link" href="profile.html"
+          ><span class="side-emoji">👤</span> Student Profile</a
+        ><a class="side-link" href="skills.html"
+          ><span class="side-emoji">📚</span> Skill Learning</a
+        ><a class="side-link" href="assessment.html"
+          ><span class="side-emoji">🧠</span> Skill Assessment</a
+        ><a class="side-link" href="career.html"
+          ><span class="side-emoji">💼</span> Career Preparation</a
+        ><a class="side-link" href="progress.html"
+          ><span class="side-emoji">📈</span> Progress & Certificate</a
+        >
+        <div class="sidebar-bottom">
+          <a class="side-link" href="../index.html"
+            ><span class="side-emoji">↗</span> Visit Website</a
+          >
+        </div>
+      </aside>
+
+      <main class="portal-main">
+        <div class="page-heading">
+          <div>
+            <div class="kicker">STUDENT WORKSPACE</div>
+            <h1 id="dashboardWelcome">Welcome back, Shivam 👋</h1>
+            <p>
+              Your learning overview, latest activity and next goals in one place.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="skills.html">Explore Skills ↗</a>
+        </div>
+
+        <section class="dashboard-banner">
+          <div class="dashboard-banner-copy">
+            <span class="dashboard-banner-kicker">THIS WEEK'S FOCUS</span>
+            <h2>Keep your momentum going</h2>
+            <p>You are <strong id="dashboardStreakCopy">4 learning days</strong> into a consistent study streak.</p>
+          </div>
+          <div class="dashboard-ring" aria-label="Overall learning progress">
+            <svg viewBox="0 0 120 120" role="img">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-value" cx="60" cy="60" r="50" id="dashboardProgressRing"></circle>
+            </svg>
+            <div><strong id="dashboardOverall">46%</strong><span>Progress</span></div>
+          </div>
+        </section>
+
+        <section class="portal-stats dashboard-stats">
+          <article class="stat-card dashboard-stat">
+            <div class="stat-top">
+              <span>Skills enrolled</span>
+              <span class="dashboard-stat-icon orange">📚</span>
+            </div>
+            <h2 id="enrolledCount">0</h2>
+            <p id="enrolledMeta">Start your first course</p>
+          </article>
+
+          <article class="stat-card dashboard-stat">
+            <div class="stat-top">
+              <span>Overall progress</span>
+              <span class="dashboard-stat-icon blue">📈</span>
+            </div>
+            <h2 id="overallProgress">46%</h2>
+            <p>Based on enrolled learning</p>
+          </article>
+
+          <article class="stat-card dashboard-stat">
+            <div class="stat-top">
+              <span>Assessment</span>
+              <span class="dashboard-stat-icon green">🧠</span>
+            </div>
+            <h2 id="assessmentStat">Not taken</h2>
+            <p id="assessmentMeta">Complete a skill test</p>
+          </article>
+
+          <article class="stat-card dashboard-stat">
+            <div class="stat-top">
+              <span>Learning streak</span>
+              <span class="dashboard-stat-icon purple">🔥</span>
+            </div>
+            <h2 id="learningStreak">4 days</h2>
+            <p>Keep learning daily</p>
+          </article>
+        </section>
+
+        <div class="dashboard-columns">
+          <section class="panel-card learning-panel">
+            <div class="panel-title">
+              <div>
+                <span class="dashboard-section-kicker">YOUR JOURNEY</span>
+                <h2>Learning Progress</h2>
+              </div>
+              <a href="progress.html">View all →</a>
+            </div>
+
+            <div class="dashboard-progress-list">
+              <article class="dashboard-course">
+                <div class="dashboard-course-icon orange">🌐</div>
+                <div class="dashboard-course-main">
+                  <div class="dashboard-course-heading">
+                    <div><h3>HTML &amp; CSS</h3><p>Web foundations</p></div>
+                    <strong>72%</strong>
+                  </div>
+                  <div class="dashboard-progress-track"><span style="width:72%"></span></div>
+                </div>
+              </article>
+
+              <article class="dashboard-course">
+                <div class="dashboard-course-icon blue">⚡</div>
+                <div class="dashboard-course-main">
+                  <div class="dashboard-course-heading">
+                    <div><h3>JavaScript</h3><p>Programming fundamentals</p></div>
+                    <strong>45%</strong>
+                  </div>
+                  <div class="dashboard-progress-track blue"><span style="width:45%"></span></div>
+                </div>
+              </article>
+
+              <article class="dashboard-course">
+                <div class="dashboard-course-icon green">💼</div>
+                <div class="dashboard-course-main">
+                  <div class="dashboard-course-heading">
+                    <div><h3>Career Preparation</h3><p>Resume and interviews</p></div>
+                    <strong>20%</strong>
+                  </div>
+                  <div class="dashboard-progress-track green"><span style="width:20%"></span></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="dashboard-side">
+            <section class="panel-card">
+              <div class="panel-title">
+                <div>
+                  <span class="dashboard-section-kicker">QUICK ACCESS</span>
+                  <h2>Recommended for you</h2>
+                </div>
+              </div>
+              <div class="dashboard-actions">
+                <a class="dashboard-action" href="profile.html">
+                  <span class="dashboard-action-icon orange">👤</span>
+                  <div><h3>Complete your profile</h3><p>Stand out to recruiters</p></div>
+                  <b>›</b>
+                </a>
+                <a class="dashboard-action" href="assessment.html">
+                  <span class="dashboard-action-icon blue">🧠</span>
+                  <div><h3>Take a skill assessment</h3><p>Identify your level</p></div>
+                  <b>›</b>
+                </a>
+                <a class="dashboard-action" href="career.html">
+                  <span class="dashboard-action-icon green">💼</span>
+                  <div><h3>Prepare for careers</h3><p>Resume and interview tools</p></div>
+                  <b>›</b>
+                </a>
+              </div>
+            </section>
+
+            <section class="dashboard-focus-card">
+              <span class="dashboard-focus-icon">🎯</span>
+              <div>
+                <span>NEXT MILESTONE</span>
+                <h3>Complete 2 more modules</h3>
+                <p id="dashboardMilestone">You are 2 modules away from your next milestone.</p>
+              </div>
+              <a href="skills.html">Continue learning</a>
+            </section>
+          </aside>
+        </div>
+
+        <div class="portal-footer">
+          SkillUp Student Portal · Frontend Internship Project · Team Eklavya
+        </div>
+      </main>
+    </div>
+    <script src="../js/storage.js"></script>
+    <script src="../js/modules.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>
