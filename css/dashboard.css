@@ -857,6 +857,7 @@ body.dark-mode .portal-main {
   height: 102px;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border: 5px solid white;
   border-radius: 50%;
   background: linear-gradient(145deg, #fff1e7, #fdba74);
@@ -864,6 +865,134 @@ body.dark-mode .portal-main {
   font-size: 30px;
   font-weight: 800;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.profile-avatar-upload,
+.profile-avatar-remove {
+  position: absolute;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+}
+
+.profile-avatar-upload {
+  right: -3px;
+  bottom: 18px;
+  font-size: 13px;
+}
+
+.profile-avatar-remove {
+  right: -8px;
+  bottom: -4px;
+  font-size: 18px;
+  line-height: 1;
+  background: #ef4444;
+}
+
+.profile-avatar-upload:hover {
+  background: var(--orange-dark);
+}
+
+.profile-avatar-wrap.drag-over .profile-avatar {
+  border-color: #fdba74;
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.15);
+  transform: scale(1.03);
+}
+
+.profile-avatar-wrap.drag-over::after {
+  content: "Drop photo";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border: 2px dashed white;
+  border-radius: 50%;
+  background: rgba(234, 88, 12, 0.82);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profile-photo-editor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.profile-photo-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: #fff7ed;
+  font-size: 18px;
+}
+
+.profile-photo-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-photo-copy strong,
+.profile-photo-copy span {
+  display: block;
+}
+
+.profile-photo-copy strong {
+  font-size: 12px;
+}
+
+.profile-photo-copy span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.profile-photo-change {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid #fdba74;
+  border-radius: 9px;
+  background: white;
+  color: var(--orange-dark);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .profile-online {
@@ -1065,6 +1194,21 @@ body.dark-mode .portal-main {
   font-size: 12px;
 }
 
+.profile-details-card .field input.invalid,
+.profile-details-card .field textarea.invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.field-error {
+  min-height: 16px;
+  display: block;
+  margin-top: 3px;
+  color: #dc2626;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
 .profile-form-actions {
   display: flex;
   align-items: center;
@@ -1078,6 +1222,10 @@ body.dark-mode .portal-main {
   font-size: 11px;
   font-weight: 700;
   margin-right: auto;
+}
+
+.profile-save-message.error {
+  color: #dc2626;
 }
 
 .snapshot-list {
@@ -1183,6 +1331,16 @@ body.dark-mode .profile-avatar,
 body.dark-mode .profile-icon-button {
   background-color: #1f2937;
   color: #e5e7eb;
+}
+body.dark-mode .profile-photo-editor {
+  background: #111827;
+  border-color: #334155;
+}
+body.dark-mode .profile-photo-icon,
+body.dark-mode .profile-photo-change {
+  background: #1f2937;
+  border-color: #7c2d12;
+  color: #fdba74;
 }
 body.dark-mode .profile-avatar {
   border-color: #1f2937;

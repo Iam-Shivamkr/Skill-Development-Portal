@@ -75,12 +75,37 @@ document.addEventListener("DOMContentLoaded", () => {
       bio: "Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.",
       goal: "Become job-ready in frontend development and build accessible, responsive web applications.",
       skills: "HTML5, CSS3, JavaScript, Responsive Design, Git",
+      profileImage: "",
     };
     const profile = { ...defaults, ...(PortalStore.get("studentProfile") || {}) };
     Object.entries(profile).forEach(([key, value]) => {
       const field = form.elements[key];
       if (field) field.value = value || "";
     });
+    let pendingProfileImage = profile.profileImage || "";
+    const avatar = document.getElementById("profileAvatar");
+    const avatarInitials = document.getElementById("profileAvatarInitials");
+    const avatarImage = document.getElementById("profileAvatarImage");
+    const imageRemove = document.getElementById("profileImageRemove");
+    const profileImageInput = document.getElementById("profileImage");
+    const headerChip = document.querySelector(".user-chip");
+    if (pendingProfileImage && headerChip) {
+      headerChip.innerHTML =
+        '<span class="user-circle"><img alt="" /></span> ' +
+        escapeHTML(profile.name || defaults.name);
+      const headerImage = headerChip.querySelector("img");
+      if (headerImage) {
+        headerImage.src = pendingProfileImage;
+        headerImage.style.cssText =
+          "width:100%;height:100%;object-fit:cover;border-radius:50%;";
+      }
+    }
+    const initialPhotoStatus = document.getElementById("profilePhotoStatus");
+    if (initialPhotoStatus) {
+      initialPhotoStatus.textContent = pendingProfileImage
+        ? "Profile photo saved · Click to replace"
+        : "JPG, PNG or WEBP · Max 2 MB";
+    }
 
     const renderProfile = () => {
       const value = (key) => form.elements[key]?.value.trim() || "";
@@ -123,7 +148,15 @@ document.addEventListener("DOMContentLoaded", () => {
         .slice(0, 2)
         .map((part) => part[0].toUpperCase())
         .join("");
-      document.getElementById("profileAvatar").textContent = initials || "SK";
+      avatarInitials.textContent = initials || "SK";
+      avatarInitials.hidden = Boolean(pendingProfileImage);
+      avatarImage.hidden = !pendingProfileImage;
+      if (pendingProfileImage) {
+        avatarImage.src = pendingProfileImage;
+      } else {
+        avatarImage.removeAttribute("src");
+      }
+      imageRemove.hidden = !pendingProfileImage;
 
       const skillList = document.getElementById("profileSkillList");
       skillList.innerHTML = "";
@@ -147,6 +180,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bio,
         goal,
         skills.join(","),
+        pendingProfileImage,
+        value("github"),
       ];
       const completeness = Math.round(
         (completenessFields.filter((item) => String(item).trim()).length /
@@ -166,9 +201,203 @@ document.addEventListener("DOMContentLoaded", () => {
         : assessment.score + "/5"
       : "—";
 
+    const setFieldError = (name, message) => {
+      const field = form.elements[name];
+      const error = form.querySelector(`[data-error-for="${name}"]`);
+      if (field) {
+        field.classList.toggle("invalid", Boolean(message));
+        field.setAttribute("aria-invalid", message ? "true" : "false");
+        if (message) field.setAttribute("aria-describedby", `p${name.charAt(0).toUpperCase()}${name.slice(1)}-error`);
+        else field.removeAttribute("aria-describedby");
+      }
+      if (error) error.textContent = message || "";
+    };
+
+    const validateProfile = () => {
+      const values = Object.fromEntries(
+        Array.from(form.elements)
+          .filter((field) => field.name)
+          .map((field) => [field.name, field.value.trim()]),
+      );
+      const errors = {};
+
+      if (values.name.length < 2) errors.name = "Enter at least 2 characters.";
+      else if (!/^[A-Za-z][A-Za-z .'-]*$/.test(values.name))
+        errors.name = "Use letters, spaces, dots, apostrophes or hyphens.";
+
+      if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email))
+        errors.email = "Enter a valid email address.";
+
+      if (values.phone) {
+        const digits = values.phone.replace(/\D/g, "");
+        if (!/^[+\d][\d\s().-]*$/.test(values.phone) || digits.length < 7 || digits.length > 15)
+          errors.phone = "Enter a valid phone number with 7–15 digits.";
+      }
+
+      if (values.github) {
+        try {
+          const githubUrl = new URL(values.github);
+          if (githubUrl.protocol !== "https:" || !/^(.+\.)?github\.com$/i.test(githubUrl.hostname))
+            errors.github = "Enter a valid HTTPS GitHub profile URL.";
+        } catch {
+          errors.github = "Enter a valid URL, including https://.";
+        }
+      }
+
+      if (values.bio && values.bio.length < 20)
+        errors.bio = "About section must be at least 20 characters.";
+      if (values.goal && values.goal.length < 20)
+        errors.goal = "Learning goal must be at least 20 characters.";
+
+      const skillCount = values.skills
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter(Boolean).length;
+      if (!skillCount) errors.skills = "Add at least one skill.";
+      else if (skillCount > 15) errors.skills = "Add no more than 15 skills.";
+
+      [
+        "name",
+        "role",
+        "email",
+        "phone",
+        "location",
+        "course",
+        "institution",
+        "github",
+        "bio",
+        "goal",
+        "skills",
+      ].forEach((name) => setFieldError(name, errors[name]));
+
+      return errors;
+    };
+
+    if (profileImageInput) {
+      const photoStatus = document.getElementById("profilePhotoStatus");
+      const avatarWrap = document.querySelector(".profile-avatar-wrap");
+
+      const showPhotoMessage = (message, isError = false) => {
+        const status = document.getElementById("profileMessage");
+        status.textContent = message;
+        status.className = isError
+          ? "profile-save-message error"
+          : "profile-save-message";
+      };
+
+      const processProfileImage = (file) => {
+        if (!file) return;
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedTypes.includes(file.type)) {
+          showPhotoMessage("Choose a JPG, PNG or WEBP image.", true);
+          if (photoStatus) photoStatus.textContent = "Unsupported image format";
+          profileImageInput.value = "";
+          return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          showPhotoMessage("Image must be smaller than 2 MB.", true);
+          if (photoStatus) photoStatus.textContent = "Image is larger than 2 MB";
+          profileImageInput.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const image = new Image();
+          image.onload = () => {
+            if (image.naturalWidth < 100 || image.naturalHeight < 100) {
+              showPhotoMessage("Image must be at least 100 × 100 pixels.", true);
+              if (photoStatus) photoStatus.textContent = "Image resolution is too small";
+              profileImageInput.value = "";
+              return;
+            }
+
+            const outputSize = 512;
+            const canvas = document.createElement("canvas");
+            canvas.width = outputSize;
+            canvas.height = outputSize;
+            const context = canvas.getContext("2d");
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, outputSize, outputSize);
+
+            const sourceSize = Math.min(image.naturalWidth, image.naturalHeight);
+            const sourceX = (image.naturalWidth - sourceSize) / 2;
+            const sourceY = (image.naturalHeight - sourceSize) / 2;
+            context.drawImage(
+              image,
+              sourceX,
+              sourceY,
+              sourceSize,
+              sourceSize,
+              0,
+              0,
+              outputSize,
+              outputSize,
+            );
+
+            pendingProfileImage = canvas.toDataURL("image/jpeg", 0.88);
+            showPhotoMessage("Photo ready to save.");
+            if (photoStatus) {
+              photoStatus.textContent = `${file.name} · Cropped and ready`;
+            }
+            renderProfile();
+          };
+          image.onerror = () => {
+            showPhotoMessage("This image could not be read.", true);
+            if (photoStatus) photoStatus.textContent = "Image could not be read";
+            profileImageInput.value = "";
+          };
+          image.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      };
+
+      profileImageInput.addEventListener("change", () => {
+        processProfileImage(profileImageInput.files?.[0]);
+      });
+
+      if (avatarWrap) {
+        ["dragenter", "dragover"].forEach((eventName) => {
+          avatarWrap.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            avatarWrap.classList.add("drag-over");
+          });
+        });
+        ["dragleave", "drop"].forEach((eventName) => {
+          avatarWrap.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            avatarWrap.classList.remove("drag-over");
+          });
+        });
+        avatarWrap.addEventListener("drop", (event) => {
+          const file = event.dataTransfer?.files?.[0];
+          processProfileImage(file);
+        });
+      }
+    }
+
+    imageRemove?.addEventListener("click", () => {
+      pendingProfileImage = "";
+      if (profileImageInput) profileImageInput.value = "";
+      renderProfile();
+      const photoStatus = document.getElementById("profilePhotoStatus");
+      if (photoStatus) photoStatus.textContent = "JPG, PNG or WEBP · Max 2 MB";
+      document.getElementById("profileMessage").textContent =
+        "Photo removed. Save changes to apply.";
+      document.getElementById("profileMessage").className =
+        "profile-save-message";
+    });
+
     Array.from(form.elements).forEach((field) => {
       if (field.tagName === "INPUT" || field.tagName === "TEXTAREA")
-        field.addEventListener("input", renderProfile);
+        field.addEventListener("input", () => {
+          renderProfile();
+          if (field.classList.contains("invalid")) validateProfile();
+        });
+    });
+    form.querySelectorAll("input, textarea").forEach((field) => {
+      field.addEventListener("blur", () => validateProfile());
     });
     document.getElementById("aboutEdit")?.addEventListener("click", () => {
       document.getElementById("profileEditor").scrollIntoView({
@@ -181,18 +410,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      const errors = validateProfile();
+      if (Object.keys(errors).length) {
+        const firstInvalid = form.querySelector(".invalid");
+        firstInvalid?.focus();
+        document.getElementById("profileMessage").textContent =
+          "Please correct the highlighted fields.";
+        document.getElementById("profileMessage").className =
+          "profile-save-message error";
+        return;
+      }
+
       const data = {};
       Array.from(form.elements).forEach((field) => {
-        if (field.name) data[field.name] = field.value.trim();
+        if (field.name && field.type !== "file") data[field.name] = field.value.trim();
       });
-      PortalStore.save("studentProfile", data);
-      document.querySelector(".user-chip").innerHTML =
-        '<span class="user-circle">👨‍🎓</span> ' +
-        escapeHTML(data.name || defaults.name);
-      document.getElementById("profileMessage").textContent =
-        "Profile saved successfully";
+      data.profileImage = pendingProfileImage;
+      try {
+        PortalStore.save("studentProfile", data);
+      } catch {
+        document.getElementById("profileMessage").textContent =
+          "Could not save: browser storage is full.";
+        document.getElementById("profileMessage").className =
+          "profile-save-message error";
+        return;
+      }
+
+      const userChip = document.querySelector(".user-chip");
+      if (userChip) {
+        userChip.innerHTML = pendingProfileImage
+          ? '<span class="user-circle"><img alt="" /></span> ' +
+            escapeHTML(data.name || defaults.name)
+          : '<span class="user-circle">👨‍🎓</span> ' +
+            escapeHTML(data.name || defaults.name);
+        const userImage = userChip.querySelector(".user-circle img");
+        if (userImage) {
+          userImage.src = pendingProfileImage;
+          userImage.style.cssText =
+            "width:100%;height:100%;object-fit:cover;border-radius:50%;";
+        }
+      }
+      const message = document.getElementById("profileMessage");
+      message.textContent = "Profile saved successfully";
+      message.className = "profile-save-message";
       setTimeout(() => {
-        document.getElementById("profileMessage").textContent = "";
+        message.textContent = "";
       }, 3000);
     });
   }

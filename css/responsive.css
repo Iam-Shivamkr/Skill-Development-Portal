@@ -292,6 +292,12 @@
   .profile-avatar {
     font-size: 24px;
   }
+  .profile-photo-editor {
+    align-items: flex-start;
+  }
+  .profile-photo-change {
+    align-self: center;
+  }
   .profile-form-grid,
   .profile-stats,
   .profile-side-column {
