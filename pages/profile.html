@@ -68,7 +68,16 @@
             <div class="profile-cover"></div>
             <div class="profile-identity">
               <div class="profile-avatar-wrap">
-                <div class="profile-avatar" id="profileAvatar">SK</div>
+                <div class="profile-avatar" id="profileAvatar">
+                  <span id="profileAvatarInitials">SK</span>
+                  <img id="profileAvatarImage" alt="Profile photo" hidden />
+                </div>
+                <label class="profile-avatar-upload" for="profileImage" title="Change profile photo">
+                  <span aria-hidden="true">✎</span>
+                  <span class="sr-only">Upload profile photo</span>
+                </label>
+                <input id="profileImage" name="profileImage" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                <button class="profile-avatar-remove" id="profileImageRemove" type="button" title="Remove profile photo" hidden>×</button>
                 <span class="profile-online" title="Profile active"></span>
               </div>
               <div class="profile-title">
@@ -123,51 +132,70 @@
                   </div>
                 </div>
 
-                <form id="profileForm">
+                <form id="profileForm" novalidate>
+                  <div class="profile-photo-editor">
+                    <div class="profile-photo-icon" aria-hidden="true">📷</div>
+                    <div class="profile-photo-copy">
+                      <strong>Profile photo</strong>
+                      <span id="profilePhotoStatus">JPG, PNG or WEBP · Max 2 MB</span>
+                    </div>
+                    <label class="profile-photo-change" for="profileImage">Change photo</label>
+                  </div>
                   <div class="profile-form-grid">
                     <div class="field">
                       <label for="pName">Full Name</label>
-                      <input id="pName" name="name" type="text" value="Shivam Kumar" required />
+                      <input id="pName" name="name" type="text" value="Shivam Kumar" required minlength="2" maxlength="60" pattern="[A-Za-z][A-Za-z .'-]*" />
+                      <span class="field-error" data-error-for="name"></span>
                     </div>
                     <div class="field">
                       <label for="pRole">Professional Role</label>
-                      <input id="pRole" name="role" type="text" value="Frontend Developer · Team Lead" />
+                      <input id="pRole" name="role" type="text" value="Frontend Developer · Team Lead" maxlength="80" />
+                      <span class="field-error" data-error-for="role"></span>
                     </div>
                     <div class="field">
                       <label for="pEmail">Email Address</label>
-                      <input id="pEmail" name="email" type="email" placeholder="Add your email address" />
+                      <input id="pEmail" name="email" type="email" maxlength="120" placeholder="Add your email address" />
+                      <span class="field-error" data-error-for="email"></span>
                     </div>
                     <div class="field">
                       <label for="pPhone">Phone Number</label>
-                      <input id="pPhone" name="phone" type="tel" placeholder="Add your phone number" />
+                      <input id="pPhone" name="phone" type="tel" maxlength="20" placeholder="+91 9876543210" />
+                      <span class="field-error" data-error-for="phone"></span>
                     </div>
                     <div class="field">
                       <label for="pLocation">Location</label>
-                      <input id="pLocation" name="location" type="text" value="India" />
+                      <input id="pLocation" name="location" type="text" value="India" maxlength="80" />
+                      <span class="field-error" data-error-for="location"></span>
                     </div>
                     <div class="field">
                       <label for="pCourse">Current Course</label>
-                      <input id="pCourse" name="course" type="text" value="Frontend Development Internship" />
+                      <input id="pCourse" name="course" type="text" value="Frontend Development Internship" maxlength="100" />
+                      <span class="field-error" data-error-for="course"></span>
                     </div>
                     <div class="field">
                       <label for="pInstitution">Institution / Organization</label>
-                      <input id="pInstitution" name="institution" type="text" value="Team Eklavya · SkillUp Portal" />
+                      <input id="pInstitution" name="institution" type="text" value="Team Eklavya · SkillUp Portal" maxlength="100" />
+                      <span class="field-error" data-error-for="institution"></span>
                     </div>
                     <div class="field">
                       <label for="pGithub">GitHub Profile</label>
-                      <input id="pGithub" name="github" type="url" value="https://github.com/Iam-Shivamkr" />
+                      <input id="pGithub" name="github" type="url" maxlength="200" value="https://github.com/Iam-Shivamkr" />
+                      <span class="field-error" data-error-for="github"></span>
                     </div>
                     <div class="field profile-full-field">
                       <label for="pBio">About</label>
-                      <textarea id="pBio" name="bio" rows="3">Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.</textarea>
+                      <textarea id="pBio" name="bio" rows="3" minlength="20" maxlength="500">Frontend developer and Team Eklavya lead, building practical learning experiences with HTML, CSS and JavaScript.</textarea>
+                      <span class="field-error" data-error-for="bio"></span>
                     </div>
                     <div class="field profile-full-field">
                       <label for="pGoal">Learning Goal</label>
-                      <textarea id="pGoal" name="goal" rows="3" placeholder="What do you want to achieve?">Become job-ready in frontend development and build accessible, responsive web applications.</textarea>
+                      <textarea id="pGoal" name="goal" rows="3" minlength="20" maxlength="500" placeholder="What do you want to achieve?">Become job-ready in frontend development and build accessible, responsive web applications.</textarea>
+                      <span class="field-error" data-error-for="goal"></span>
                     </div>
                     <div class="field profile-full-field">
                       <label for="pSkills">Skills</label>
-                      <input id="pSkills" name="skills" type="text" value="HTML5, CSS3, JavaScript, Responsive Design, Git" />
+                      <input id="pSkills" name="skills" type="text" required maxlength="300" value="HTML5, CSS3, JavaScript, Responsive Design, Git" />
+                      <span class="field-error" data-error-for="skills"></span>
                     </div>
                   </div>
 
