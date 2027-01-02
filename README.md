@@ -15,7 +15,7 @@ This project is developed using **HTML5, CSS3, and Vanilla JavaScript** with a r
 | 1 | Main Branch |Shivam Kumar | Team Leader & Frontend Integration |
 | 2 | Member - 2 Branch |Bhoomi Aggarwal |Student Dashboard & Profile |
 | 3 | Member - 3 Branch |Yashasvi Holkar | Skill Learning Module |
-| 4 | Member - 4 Branch |Unathi Mastaba | Skill Assignment Module |
+| 4 | Member - 4 Branch |Unathi Mashaba | Skill Assignment Module |
 | 5 | Member - 5 Branch |Asvika R | Career Preparation Module |
 | 6 | Member - 6 Branch |Siva Santhiya | Learning Progress & Certificate |
 
